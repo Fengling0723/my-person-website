@@ -1,0 +1,3152 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#060502">
+<meta name="description" content="曾烽玲 · 经济学本科在读 · AI 编程、网站与小游戏制作 · 探索经济学与 AI 相结合的职业方向">
+<title>曾烽玲 · 个人简历</title>
+<style>
+  /* ============ 配色变量（金黄灯光 · 未来风） ============ */
+  :root{
+    --bg-0:#060502;
+    --bg-1:#141005;
+    --panel:rgba(26,20,6,.8);
+    --panel-solid:#1a1406;
+    --stroke:rgba(255,205,40,.16);
+    --stroke-strong:rgba(255,205,40,.5);
+    --yellow:#ffd60a;
+    --gold:#ffb800;
+    --lite:#ffe98a;
+    --text:#fff8e6;
+    --text-soft:#e8dab6;
+    --muted:#a8966a;
+    --ink:#1a1200;
+    --grad:linear-gradient(135deg,#ffe14d 0%,#ffd60a 50%,#ffb800 100%);
+    --grad-rev:linear-gradient(135deg,#ffb800 0%,#ffd60a 50%,#ffe14d 100%);
+    --glow:0 0 12px rgba(255,214,10,.55),0 0 34px rgba(255,214,10,.22);
+    --glow-gold:0 0 12px rgba(255,184,0,.5),0 0 34px rgba(255,184,0,.2);
+    --name1:#ffe14d;
+    --name2:#ffd60a;
+    --name3:#ffb800;
+    --title:#4ade80;
+    --title-grad:linear-gradient(135deg,#86efac 0%,#4ade80 50%,#22c55e 100%);
+    --title-grad-flow:linear-gradient(90deg,#22c55e 0%,#4ade80 35%,#86efac 50%,#4ade80 65%,#22c55e 100%);
+    --title-glow:0 0 12px rgba(74,222,128,.55),0 0 34px rgba(74,222,128,.22);
+    --shadow:0 8px 32px rgba(0,0,0,.5);
+    --shadow-lg:0 14px 48px rgba(0,0,0,.6);
+    --radius:16px;
+    --tap:44px;
+    --sig:"方正舒体","FZShuTi","STXingkai","华文行楷","Xingkai SC","KaiTi","楷体","STKaiti","SimSun","宋体","Songti SC","Noto Serif CJK SC","Microsoft YaHei","微软雅黑",serif;
+  }
+
+  /* ============ 基础（移动优先） ============ */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg-0)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    background:transparent;
+    color:var(--text);
+    line-height:1.68;font-size:15px;
+    transition:background .3s ease,color .3s ease;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  ::selection{background:var(--yellow);color:#1a1200}
+  /* 触控优化 */
+  a, button, .tab-btn{-webkit-tap-highlight-color:transparent}
+  a, button{touch-action:manipulation}
+
+  /* ============ 背景特效层 ============ */
+  #fx{position:fixed;inset:0;z-index:-3;pointer-events:none}
+  .scanlines{
+    position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.5;
+    background:repeating-linear-gradient(0deg,rgba(255,214,10,.03) 0 1px,transparent 1px 3px);
+  }
+  .scan-sweep{
+    position:fixed;top:0;left:0;right:0;height:150px;z-index:-2;pointer-events:none;
+    background:linear-gradient(180deg,transparent,rgba(255,214,10,.07),transparent);
+    will-change:transform;
+    animation:sweep 8s linear infinite;
+  }
+  @keyframes sweep{0%{transform:translateY(-20vh)}100%{transform:translateY(130vh)}}
+
+
+
+  /* ============ 个人座右铭 · 背景水印 ============ */
+  .motto{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .motto-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(8px,3.2vw,56px)}
+  .motto-col{
+    font-family:var(--sig);font-weight:700;letter-spacing:.12em;
+    white-space:nowrap;user-select:none;
+    -webkit-writing-mode:vertical-rl;writing-mode:vertical-rl;
+    font-size:clamp(54px,10vw,150px);line-height:1.05;
+    color:var(--text);opacity:.20;
+    text-shadow:0 0 26px var(--yellow);
+  }
+  @media(max-width:640px){
+    .motto-inner{align-items:flex-end;justify-content:center;padding:0 16px 46px;gap:14px}
+    .motto-col{writing-mode:horizontal-tb;-webkit-writing-mode:horizontal-tb;white-space:nowrap;font-size:clamp(24px,8.5vw,40px);letter-spacing:.18em;opacity:.19;line-height:1}
+  }
+  @media(prefers-reduced-motion:reduce){.motto-col{text-shadow:none}}
+
+
+  /* ============ 滚动视差（背景与前景不同速，营造纵深） ============ */
+  #fx{transform:scale(calc(1 + var(--scroll,0)*.00004))}
+  .scanlines{transform:translate3d(0,calc(var(--scroll,0)*.3px),0)}
+  .hero-ip-bg{transform:translate3d(calc(var(--parX,0) * -14px),calc(var(--scroll,0) * .45px + var(--parY,0) * -10px),0);will-change:transform}
+
+  /* ============ 顶部导航 ============ */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:color-mix(in srgb,var(--bg-0) 92%,transparent);
+    border-bottom:1px solid var(--stroke);
+  }
+  .topbar-inner{width:100%;max-width:1080px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px}
+  .brand{flex:none;font-weight:700;font-size:15px;letter-spacing:.5px;white-space:nowrap}
+  .brand .dot{color:var(--yellow);text-shadow:var(--glow)}
+  .nav-links{flex:1 1 auto;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{
+    display:inline-flex;align-items:center;min-height:var(--tap);padding:0 13px;border-radius:9px;
+    font-size:14px;color:var(--text-soft);white-space:nowrap;transition:background .18s,color .18s;
+  }
+  .nav-links a:hover{background:var(--panel);color:var(--yellow)}
+  .topbar-actions{flex:none;margin-left:auto;display:flex;gap:8px;align-items:center}
+  .icon-btn{
+    display:inline-flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);
+    border-radius:11px;border:1px solid var(--stroke);background:var(--panel);color:var(--text-soft);
+    cursor:pointer;transition:transform .18s,color .18s,border-color .18s,box-shadow .18s;
+  }
+  .icon-btn:hover{transform:translateY(-2px);color:var(--yellow);border-color:var(--stroke-strong);box-shadow:var(--glow)}
+  .icon-btn svg{width:20px;height:20px}
+  .lang-btn{display:inline-flex;align-items:center;justify-content:center;min-width:var(--tap);height:var(--tap);padding:0 12px;border-radius:11px;border:1px solid var(--stroke);background:var(--panel);color:var(--text-soft);font-size:12.5px;font-weight:700;letter-spacing:.4px;cursor:pointer;transition:transform .18s,color .18s,border-color .18s,box-shadow .18s}
+  .lang-btn:hover{transform:translateY(-2px);color:var(--yellow);border-color:var(--stroke-strong);box-shadow:var(--glow)}
+  .nav-toggle{display:none}
+  .nav-toggle-bar{display:block;width:20px;height:2px;border-radius:2px;background:var(--text-soft);transition:transform .25s ease,opacity .2s ease}
+  /* 调色盘 */
+  .palette-wrap{position:relative}
+  .palette-panel{
+    position:absolute;right:0;top:calc(100% + 10px);width:252px;max-width:calc(100vw - 24px);
+    background:var(--panel-solid);border:1px solid var(--stroke-strong);border-radius:14px;
+    padding:14px;box-shadow:var(--shadow-lg);z-index:120;
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease;
+  }
+  .palette-panel.open{opacity:1;visibility:visible;transform:none}
+  .palette-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:115;opacity:0;visibility:hidden;display:none;transition:opacity .2s ease,visibility .2s ease}
+  .palette-backdrop.show{opacity:1;visibility:visible}
+  .palette-sheet-head{display:none;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .palette-sheet-title{font-size:14px;font-weight:700;color:var(--text)}
+  .palette-sheet-close{width:28px;height:28px;border-radius:8px;border:1px solid var(--stroke);background:var(--panel);color:var(--text-soft);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1}
+  .palette-label{font-size:12px;color:var(--muted);margin:0 0 8px;font-weight:600}
+  .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:14px}
+  .swatch{width:100%;aspect-ratio:1;border-radius:9px;border:2px solid transparent;cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s,border-color .15s}
+  .swatch:hover{transform:scale(1.14)}
+  .swatch.active{border-color:var(--text);box-shadow:0 0 0 2px var(--panel-solid),0 0 12px var(--yellow)}
+  .palette-custom{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--text-soft);cursor:pointer}
+  .palette-custom input[type="color"]{width:30px;height:30px;border:none;padding:0;background:none;cursor:pointer;border-radius:7px}
+
+  /* ============ Hero ============ */
+  .hero{
+    position:relative;padding:112px 20px 52px;overflow:hidden;
+    background:
+      radial-gradient(1000px 480px at 15% -10%,rgba(255,214,10,.12),transparent 60%),
+      radial-gradient(900px 420px at 90% -5%,rgba(255,184,0,.10),transparent 55%);
+    border-bottom:1px solid var(--stroke);
+  }
+  .hero-inner{position:relative;z-index:1;max-width:1080px;margin:0 auto}
+  .hero-screen{display:flex;flex-direction:column;min-height:calc(100vh - 112px);min-height:calc(100svh - 112px)}
+  .name-row{display:flex;flex-direction:column;align-items:center;gap:44px;margin:72px 0 0;scroll-margin-top:88px}
+  .name-block{flex:1 1 auto;min-width:0;width:100%}
+  .sig-line{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+  .avatar-wrap{flex:none;display:flex;align-items:center;justify-content:center;margin-left:0}
+  .hero-topline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;
+    background:var(--panel);border:1px solid var(--stroke);font-size:13px;color:var(--text-soft);
+  }
+  .pill .live{width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 3px rgba(255,214,10,.22),0 0 12px rgba(255,214,10,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .terminal{font-family:"Consolas","SF Mono","Menlo",monospace;font-size:12.5px;color:var(--muted)}
+  .terminal .prompt{color:var(--gold)}
+  .terminal .ok{color:var(--yellow)}
+
+  .sig-svg{width:100%;max-width:520px;height:auto;overflow:visible;filter:drop-shadow(0 0 20px rgba(255,214,10,.3));animation:glowBreath 4s ease-in-out infinite;transform:rotate(-2deg)}
+  @keyframes glowBreath{0%,100%{filter:drop-shadow(0 0 12px rgba(255,214,10,.24))}50%{filter:drop-shadow(0 0 28px rgba(255,184,0,.42))}}
+  .sig-text{fill:url(#sigGrad);stroke:rgba(120,80,0,.28);stroke-width:2;stroke-linejoin:round;paint-order:stroke fill;font-family:var(--sig);font-size:100px;font-weight:700;letter-spacing:3px}
+  .sig-flourish{fill:none;stroke:url(#sigGrad);stroke-width:3;stroke-linecap:round}
+  .sig-flourish2{fill:none;stroke:var(--name3);stroke-width:1.2;stroke-linecap:round;opacity:.6}
+  #sigGrad stop:nth-child(1){stop-color:var(--name1)}
+  #sigGrad stop:nth-child(2){stop-color:var(--name2)}
+  #sigGrad stop:nth-child(3){stop-color:var(--name3)}
+  .name-title{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--stroke-strong);color:var(--lite);font-size:13.5px;font-weight:600;white-space:nowrap;box-shadow:0 0 18px rgba(255,214,10,.14)}
+  .name-title::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 8px rgba(255,214,10,.85);animation:pulse 2s infinite}
+  .sig-caption{margin:2px 0 0;text-align:center;font-family:"SimSun","宋体","Songti SC","STSong","Noto Serif CJK SC",serif;font-size:24px;font-weight:400;letter-spacing:6px;color:var(--text-soft);text-shadow:0 0 12px rgba(255,214,10,.22)}
+
+  .type-wrap{min-height:30px;display:flex;align-items:center;gap:2px;margin-top:24px;margin-bottom:10px}
+  #typed{font-size:16px;color:var(--yellow);font-weight:600;text-shadow:var(--glow)}
+  .cursor{display:inline-block;width:2px;height:20px;background:var(--yellow);box-shadow:var(--glow);animation:blink 1s step-end infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .hero .desc{max-width:740px;color:var(--text-soft);font-size:15px;margin-bottom:24px}
+
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .badge{
+    padding:6px 14px;border-radius:999px;font-size:13px;font-weight:500;
+    background:var(--panel);border:1px solid var(--stroke);color:var(--text-soft);
+    transition:border-color .2s,box-shadow .2s,color .2s;
+  }
+  .badge:hover{border-color:var(--stroke-strong);color:var(--yellow);box-shadow:var(--glow)}
+  .badge.hot{background:var(--grad);border:none;color:var(--ink);font-weight:700;box-shadow:0 4px 18px rgba(255,214,10,.4)}
+  .traits{margin-top:10px;font-size:13px;color:var(--muted)}
+  .traits b{color:var(--gold);font-weight:600}
+
+  .hero-contact-meta{margin-top:18px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+  .hero-contact-meta b{color:var(--gold);font-weight:700}
+  .contact-details{margin-top:24px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid var(--stroke);border-radius:var(--radius);background:var(--panel);max-width:720px}
+  .contact-accounts{min-width:0;overflow-wrap:anywhere}
+  .contact-accounts h2{font-size:18px;color:var(--text);margin-bottom:12px}
+  .contact-accounts p{margin-top:8px;color:var(--text-soft)}
+  .contact-accounts .contact-hint{font-size:13px;color:var(--muted);margin-top:16px}
+  .contact-accounts a:focus-visible,.wechat-qr:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
+  .wechat-qr{display:block;flex:0 0 220px;max-width:100%;border:0;border-radius:12px;overflow:hidden;padding:0;background:#fff;cursor:zoom-in}
+  .wechat-qr img{display:block;width:100%;height:auto}
+  @media(max-width:540px){.contact-details{flex-direction:column;align-items:flex-start}.wechat-qr{flex-basis:auto;width:220px;align-self:center}}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);
+    padding:11px 20px;border-radius:11px;font-size:14.5px;font-weight:600;cursor:pointer;border:1px solid transparent;
+    transition:transform .18s,box-shadow .18s,background .18s,border-color .18s;
+  }
+  .btn svg{width:16px;height:16px}
+  .btn-primary{background:var(--grad);color:var(--ink);font-weight:700;box-shadow:0 6px 22px rgba(255,214,10,.4)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,214,10,.55)}
+  .btn-ghost{background:var(--panel);border-color:var(--stroke);color:var(--text)}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--stroke-strong);color:var(--yellow);box-shadow:var(--glow)}
+
+  /* ============ 3D IP 形象区（滑板男孩 / 国风赛博 / 书法宗师） ============ */
+  .hero-ip-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .ip-bg-layer{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+  .ip-bg-layer.on{opacity:1}
+  .ip-bg-0{background:radial-gradient(110% 110% at 28% -18%,rgba(96,165,250,.5),transparent 60%),radial-gradient(110% 110% at 72% -18%,rgba(192,132,252,.42),transparent 60%),linear-gradient(180deg,rgba(30,58,138,.9) 0%,rgba(76,29,149,.5) 50%,transparent 100%)}
+  .ip-bg-1{background:radial-gradient(110% 110% at 72% -15%,rgba(16,185,129,.46),transparent 60%),radial-gradient(110% 110% at 25% -10%,rgba(225,29,72,.34),transparent 60%),linear-gradient(180deg,rgba(6,78,59,.9) 0%,rgba(19,78,74,.5) 50%,transparent 100%)}
+  .ip-bg-2{background:radial-gradient(110% 110% at 50% -12%,rgba(239,68,68,.4),transparent 60%),radial-gradient(120% 120% at 50% 10%,rgba(245,158,11,.32),transparent 60%),linear-gradient(180deg,rgba(26,18,6,.92) 0%,rgba(42,26,16,.55) 50%,transparent 100%)}
+  .ip-stage{position:relative;flex:1;min-height:520px;margin:0;perspective:1300px}
+.ip-brand{position:absolute;top:6px;left:10px;z-index:7;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fff;opacity:.9;user-select:none;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.ip-giant{position:absolute;left:0;right:0;top:13%;display:flex;align-items:center;justify-content:center;z-index:2;font-weight:900;line-height:1;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;font-size:clamp(96px,26vw,340px);color:#fff;opacity:.92;pointer-events:none;user-select:none;text-shadow:0 0 70px rgba(255,255,255,.18)}
+.ip-deck{position:absolute;inset:0;z-index:3;transform-style:preserve-3d}
+.ip-card{position:absolute;left:50%;top:50%;width:clamp(150px,32vw,360px);aspect-ratio:3/4;transform-style:preserve-3d;cursor:pointer;will-change:transform,opacity}
+.ip-card img{width:100%;height:100%;object-fit:contain;object-position:center;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.ip-info{position:absolute;left:16px;bottom:96px;z-index:6;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;max-width:340px}
+.ip-info .ip-name{text-align:left}
+.ip-info .ip-role{text-align:left}
+html[lang="en"] .ip-name{font-size:clamp(18px,2.8vw,26px);line-height:1.25}
+.ip-nav{position:absolute;left:16px;bottom:24px;z-index:6;display:flex;align-items:center;gap:16px}
+.ip-arrow{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:transparent;color:#fff;cursor:pointer;transition:transform .15s ease,background-color .15s ease}
+.ip-arrow svg{width:22px;height:22px}
+.ip-arrow:hover{transform:scale(1.08);background-color:rgba(255,255,255,.14)}
+.ip-more{position:absolute;right:16px;bottom:24px;z-index:6;display:inline-flex;align-items:center;gap:8px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;line-height:1;font-size:clamp(20px,4vw,52px);color:#fff;text-decoration:none;opacity:.95;transition:opacity .2s ease}
+.ip-more svg{width:20px;height:20px}
+.ip-more:hover{opacity:1}
+@media(max-width:640px){
+  .ip-info{max-width:calc(100% - 32px);bottom:80px}
+  .ip-arrow{width:40px;height:40px}
+  .ip-arrow svg{width:18px;height:18px}
+  .ip-nav{gap:10px;bottom:20px}
+  .ip-dots{display:none}
+  .ip-more{font-size:15px;gap:5px;bottom:30px}
+  .ip-more svg{width:15px;height:15px}
+}
+  .ip-orbit{position:absolute;inset:0;transform-style:preserve-3d;transform:translate3d(calc(var(--parX,0) * 26px),calc(var(--parY,0) * 18px),0);will-change:transform}
+  .ip-figure{position:absolute;left:50%;top:50%;width:clamp(150px,32vw,360px);aspect-ratio:3/4;transform-style:preserve-3d;cursor:pointer;will-change:transform,opacity;transition:transform .85s cubic-bezier(.22,.61,.36,1),opacity .6s ease}
+  .ip-figure img{width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;animation:ipFloat 4.2s ease-in-out infinite;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
+  .ip-figure:nth-child(2) img{animation-delay:-1.4s}
+  .ip-figure:nth-child(3) img{animation-delay:-2.8s}
+  .ip-figure.is-front img{filter:drop-shadow(0 16px 26px rgba(0,0,0,.5)) drop-shadow(0 0 26px rgba(255,214,10,.3))}
+  .ip-figure:hover img{animation-play-state:paused}
+  @keyframes ipFloat{0%,100%{transform:translateY(0) rotate(-1.4deg) rotateY(-10deg)}50%{transform:translateY(-16px) rotate(1.4deg) rotateY(10deg)}}
+  .ip-title{position:absolute;top:2px;left:0;right:0;z-index:5;margin:0;text-align:center;font-size:clamp(22px,3.2vw,30px);font-weight:700;letter-spacing:1px;background-image:var(--title-grad-flow);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px var(--title));animation:titleFlow 3s linear infinite}
+  .ip-caption{display:none}
+  .ip-name{font-family:var(--sig);font-size:clamp(24px,5vw,42px);font-weight:700;background-image:linear-gradient(135deg,var(--name1) 0%,var(--name2) 50%,var(--name3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px var(--name2));max-width:100%;text-align:center}
+  .ip-role{font-size:14px;color:var(--text-soft);letter-spacing:1px}
+  .ip-controls{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:10px}
+  .ip-dots{display:flex;align-items:center;gap:8px}
+  .ip-dot{width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.45);cursor:pointer;padding:0;border:none;transition:background .3s,transform .3s,width .3s}.ip-dot.active{background:#fff;width:22px}
+  .ip-dot.active{background:var(--title);transform:scale(1.35);box-shadow:var(--title-glow)}
+  .ip-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--stroke-strong);background:var(--panel);color:var(--text-soft);font-size:13.5px;font-weight:600;cursor:pointer;transition:transform .18s,color .18s,border-color .18s,box-shadow .18s}
+  .ip-btn:hover{transform:translateY(-2px);color:var(--yellow);border-color:var(--stroke-strong);box-shadow:var(--glow)}
+  .ip-btn svg{width:17px;height:17px}
+  .ip-btn--arrow{width:44px;padding:0;border-radius:50%;font-size:20px;line-height:1}
+  .ip-btn--rotate{background:var(--grad);color:var(--ink);font-weight:700;border-color:transparent;box-shadow:0 4px 16px rgba(255,214,10,.35)}
+  .ip-btn--rotate:hover{color:var(--ink)}
+  @keyframes ipSpin{to{transform:rotate(360deg)}}
+  .ip-btn--rotate.is-spinning svg{animation:ipSpin .6s ease}
+
+  /* ============ 通用布局 ============ */
+  main{max-width:1080px;margin:0 auto;padding:0 18px}
+  section{padding:56px 0 8px;scroll-margin-top:76px}
+  .sec-head{margin-bottom:28px}
+  .sec-head .kicker{
+    font-size:12.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+    color:var(--title);text-shadow:var(--title-glow);margin-bottom:10px;display:flex;align-items:center;gap:10px;
+  }
+  .sec-head .kicker::before{content:"";width:26px;height:1px;background:var(--title-grad)}
+  .sec-head h2{font-size:25px;line-height:1.2;background-image:var(--title-grad-flow);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px var(--title));animation:titleFlow 3s linear infinite}
+  @keyframes titleFlow{to{background-position:-200% 0}}
+  .sec-head .rule{margin-top:16px;height:3px;width:64px;border-radius:99px;background:var(--title-grad);box-shadow:var(--title-glow)}
+
+  /* ============ 亮点卡片（移动：2 列） ============ */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .stat-card{
+    position:relative;background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:20px 16px;box-shadow:var(--shadow);overflow:hidden;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+  }
+  .stat-card::before,.stat-card::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--yellow);opacity:.55;transition:opacity .24s,width .24s,height .24s}
+  .stat-card::before{top:-1px;left:-1px;border-right:none;border-bottom:none;border-top-left-radius:12px}
+  .stat-card::after{bottom:-1px;right:-1px;border-left:none;border-top:none;border-bottom-right-radius:12px}
+  .stat-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--stroke-strong)}
+  .stat-card .num{font-size:28px;font-weight:800;line-height:1;font-family:"Consolas","SF Mono",monospace;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,214,10,.3))}
+  .stat-card .label{margin-top:10px;font-size:14px;color:var(--text);font-weight:600}
+  .stat-card .sub{margin-top:4px;font-size:12px;color:var(--muted)}
+
+  /* ============ Tabs ============ */
+  .tab-bar{display:inline-flex;gap:4px;padding:5px;background:var(--panel);border:1px solid var(--stroke);border-radius:12px;margin-bottom:24px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tab-bar::-webkit-scrollbar{display:none}
+  .tab-btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);padding:0 18px;border-radius:9px;
+    border:none;background:transparent;cursor:pointer;font-size:14.5px;font-weight:600;color:var(--text-soft);
+    white-space:nowrap;font-family:inherit;transition:background .2s,color .2s,box-shadow .2s;
+  }
+  .tab-btn[aria-selected="true"]{background:var(--grad);color:var(--ink);font-weight:700;box-shadow:0 4px 16px rgba(255,214,10,.4)}
+  .tab-btn:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+  .tab-panel{display:none;animation:fadeIn .25s ease}
+  .tab-panel[aria-hidden="false"]{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ============ 卡片 ============ */
+  .cards{display:grid;grid-template-columns:1fr;gap:18px}
+  .card{
+    position:relative;background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);
+    padding:24px 20px;box-shadow:var(--shadow);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+  }
+  .card::before,.card::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--gold);opacity:.5;transition:opacity .24s,width .24s,height .24s}
+  .card::before{top:-1px;left:-1px;border-right:none;border-bottom:none;border-top-left-radius:12px}
+  .card::after{bottom:-1px;right:-1px;border-left:none;border-top:none;border-bottom-right-radius:12px}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--stroke-strong)}
+  .card-media{position:relative;overflow:hidden;border-radius:12px;margin:0 0 16px;aspect-ratio:4/3;background:var(--panel-solid);border:1px solid var(--stroke);cursor:zoom-in}
+  .card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+  .card-media:hover img,.card-media:focus-visible img{transform:scale(1.05)}
+  .card-media::after{content:"🔍";position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5);color:#fff;font-size:14px;opacity:0;transform:scale(.8);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+  .card-media:hover::after,.card-media:focus-visible::after{opacity:1;transform:scale(1)}
+  .card-media:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+  .card-media.game-shot{aspect-ratio:auto;max-height:600px;background:var(--panel-solid)}
+  .card-media.game-shot img{object-fit:contain;width:100%;height:auto;max-height:600px;display:block}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .card h3{font-size:17.5px;font-weight:700}
+  .card .role{color:var(--yellow);font-weight:600;font-size:14px;margin-top:3px}
+  .card .meta{font-size:13px;color:var(--muted);padding-top:2px;font-family:"Consolas",monospace}
+  .tech{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+  .tech span{font-size:12.5px;padding:4px 12px;border-radius:7px;background:var(--panel-solid);color:var(--yellow);border:1px solid var(--stroke)}
+  .card ul{display:grid;gap:9px;margin-top:4px}
+  .card li{position:relative;padding-left:20px;color:var(--text-soft);font-size:14px}
+  .card li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--grad);box-shadow:var(--glow)}
+  .card li b{color:var(--text)}
+  .tag-result{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:7px 15px;border-radius:9px;background:rgba(255,214,10,.12);color:var(--gold);font-weight:600;font-size:13.5px;border:1px solid rgba(255,184,0,.32)}
+  .game-launch-wrap{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .game-launch{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:11px;background:var(--grad);color:var(--ink);font-weight:800;font-size:14.5px;border:none;box-shadow:0 6px 18px rgba(255,214,10,.35);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;cursor:pointer}
+  .game-launch:hover{transform:translateY(-2px);box-shadow:var(--glow);filter:brightness(1.04)}
+  .game-launch:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+  .game-launch:active{transform:translateY(0)}
+  .game-launch-icon{font-size:16px;line-height:1}
+
+  /* ============ 技能 ============ */
+  .skills-grid{display:grid;grid-template-columns:1fr;gap:18px}
+  .skill-cat{position:relative;background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow)}
+  .skill-cat h3{font-size:15px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+  .skill-cat h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--grad);box-shadow:var(--glow);flex:none;transform:rotate(45deg)}
+  .chip-wrap{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:7px 14px;border-radius:8px;background:var(--panel-solid);border:1px solid var(--stroke);font-size:13.5px;color:var(--text-soft);transition:border-color .2s,color .2s,box-shadow .2s}
+  .chip:hover{border-color:var(--stroke-strong);color:var(--yellow);box-shadow:var(--glow)}
+
+
+
+
+
+
+  @keyframes shine{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+  /* ============ 教育 / 证书 ============ */
+  .edu-card{position:relative;background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);padding:26px 20px;box-shadow:var(--shadow)}
+  .edu-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius) var(--radius) 0 0;background:var(--grad)}
+  .edu-card .school{font-size:19px;font-weight:700}
+  .edu-card .major{color:var(--yellow);font-weight:600;margin-top:5px;text-shadow:var(--glow)}
+  .edu-card .period{font-size:13px;color:var(--muted);margin:7px 0 16px;font-family:"Consolas",monospace}
+  .edu-card li{position:relative;padding-left:20px;color:var(--text-soft);font-size:14px;margin-bottom:8px}
+  .edu-card li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--grad);box-shadow:var(--glow)}
+  .cert-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  .cert-card{position:relative;display:flex;gap:16px;align-items:flex-start;background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);padding:22px 18px;box-shadow:var(--shadow);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+  .cert-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--stroke-strong)}
+  .cert-icon{flex:none;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--grad);box-shadow:0 0 20px rgba(255,214,10,.4)}
+  .cert-card h3{font-size:15px;font-weight:700}
+  .cert-card p{font-size:13px;color:var(--muted);margin-top:6px;font-family:"Consolas",monospace}
+
+  /* ============ 兴趣爱好 ============ */
+  .hobbies-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  .hobby-card{position:relative;background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+  .hobby-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--stroke-strong)}
+  .hobby-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--grad);box-shadow:0 0 20px rgba(255,214,10,.4);margin-bottom:14px}
+  .hobby-title{font-size:17px;font-weight:700}
+  .hobby-sub{font-size:13px;color:var(--yellow);font-weight:600;margin-top:4px;font-family:"Consolas",monospace}
+  .hobby-desc{font-size:13.5px;color:var(--text-soft);margin:10px 0 14px;line-height:1.65}
+  .hobby-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .hobby-songs{margin-top:16px;padding-top:14px;border-top:1px dashed var(--stroke);display:grid;gap:9px}
+  .hobby-song{font-size:13px;color:var(--text-soft);line-height:1.6}
+  .song-singer{color:var(--gold);font-weight:700}
+
+  /* ============ 证书手风琴画廊 ============ */
+  .accordion-gallery{display:flex;gap:12px;height:420px;width:100%}
+  .ag-item{
+    position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:var(--radius);
+    border:1px solid var(--stroke);background:var(--panel-solid);cursor:pointer;
+    box-shadow:var(--shadow);transition:flex-grow .55s cubic-bezier(.4,0,.2,1),box-shadow .35s ease,border-color .35s ease;
+  }
+  .ag-item:hover,.ag-item:focus-visible{flex-grow:3.4;border-color:var(--stroke-strong);box-shadow:var(--shadow-lg)}
+  .ag-item:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+  .ag-media{position:absolute;inset:0;overflow:hidden}
+  .ag-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .6s ease}
+  .ag-item:hover .ag-media img{transform:scale(1.06)}
+  .ag-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.8) 100%)}
+  .ag-label{position:absolute;left:0;right:0;bottom:0;padding:14px 14px 13px;display:flex;align-items:flex-start;gap:10px;pointer-events:none}
+  .ag-bar{flex:none;width:3px;height:30px;margin-top:2px;border-radius:3px;background:var(--yellow);box-shadow:0 0 10px rgba(255,214,10,.55)}
+  .ag-text{flex:1;min-width:0}
+  .ag-label h3{font-size:14px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .ag-label p{font-size:12px;color:rgba(255,255,255,.8);margin-top:3px;opacity:0;max-height:0;overflow:hidden;transition:opacity .3s ease,max-height .3s ease}
+  .ag-item:hover .ag-label p,.ag-item:focus-visible .ag-label p{opacity:1;max-height:40px}
+  .ag-zoom{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5);color:#fff;font-size:15px;opacity:0;transform:scale(.8);transition:opacity .25s ease,transform .25s ease;pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.4)}
+  .ag-item:hover .ag-zoom,.ag-item:focus-visible .ag-zoom{opacity:1;transform:scale(1)}
+  @media(max-width:640px){
+    .accordion-gallery{flex-direction:column;height:auto;gap:14px}
+    .ag-item{flex:none;height:auto}
+    .ag-item:hover,.ag-item:focus-visible{flex-grow:0}
+    .ag-media{position:relative;inset:auto}
+    .ag-media img{height:auto}
+    .ag-label p{opacity:1;max-height:none}
+    .ag-zoom{opacity:1;transform:scale(1)}
+    .name-block{text-align:center}
+    /* 手机端：英文附 title 较长，允许换行并居中，避免溢出 */
+    .name-title{white-space:normal;text-align:center;line-height:1.45;padding:9px 15px;border-radius:18px;max-width:100%;justify-content:center;font-size:13px}
+    .name-title::before{flex:none}
+    /* 手机端：调色盘固定到屏幕右上、限宽限高并可滚动，避免面板过大或溢出屏幕 */
+    .palette-panel{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;max-width:none;margin:0;max-height:calc(100svh - 72px);overflow-y:auto;border-radius:16px 16px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));transform:translateY(100%)}
+    .palette-panel.open{transform:none}
+    .palette-backdrop{display:block}
+    .palette-sheet-head{display:flex}
+    .palette-label{margin-bottom:6px}
+    .swatches{gap:8px;margin-bottom:10px}
+    .nav-toggle{display:inline-flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:var(--tap);height:var(--tap);border-radius:11px;border:1px solid var(--stroke);background:var(--panel);cursor:pointer}
+    .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px 16px 16px;background:var(--panel-solid);border-bottom:1px solid var(--stroke-strong);box-shadow:var(--shadow-lg);overflow:hidden;max-height:0;opacity:0;visibility:hidden;transform:translateY(-10px);transition:max-height .3s ease,opacity .25s ease,transform .25s ease,visibility .3s;border-radius:0 0 16px 16px}
+    .topbar.nav-open .nav-links{max-height:480px;opacity:1;visibility:visible;transform:none}
+    .nav-links a{min-height:var(--tap);justify-content:flex-start;border-radius:9px}
+    .topbar.nav-open .nav-toggle-bar:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .topbar.nav-open .nav-toggle-bar:nth-child(2){opacity:0}
+    .topbar.nav-open .nav-toggle-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  }
+
+  /* ============ 证书作品分组 ============ */
+  .works-group{margin-top:30px}
+  .works-group:first-child{margin-top:0}
+  .works-group-title{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--yellow);text-shadow:var(--glow)}
+  .works-group-title::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--grad);box-shadow:var(--glow)}
+  .works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .wg-item{position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid var(--stroke);background:var(--panel-solid);cursor:pointer;box-shadow:var(--shadow);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+  .wg-item:hover,.wg-item:focus-visible{transform:translateY(-4px);border-color:var(--stroke-strong);box-shadow:var(--shadow-lg)}
+  .wg-item:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+  .wg-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--panel-solid)}
+  .wg-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .6s ease}
+  .wg-item:hover .wg-media img{transform:scale(1.05)}
+  .wg-caption{display:flex;align-items:center;gap:10px;padding:14px;background:var(--panel);border-top:1px solid var(--stroke)}
+  .wg-caption h3{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wg-caption p{font-size:12px;color:var(--muted);margin-top:3px;font-family:"Consolas",monospace}
+  .wg-zoom{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5);color:#fff;font-size:15px;opacity:0;transform:scale(.8);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+  .wg-item:hover .wg-zoom,.wg-item:focus-visible .wg-zoom{opacity:1;transform:scale(1)}
+  @media(max-width:640px){.works-grid{grid-template-columns:1fr}}
+  @media(min-width:820px){.works-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
+
+  .works-featured .works-grid{grid-template-columns:minmax(0,1fr)}
+  .works-featured .wg-media{aspect-ratio:auto;background:#fff}
+  .works-featured .wg-media img{height:auto;max-height:720px;object-fit:contain}
+  .works-featured .wg-item:hover .wg-media img{transform:none}
+  .works-featured .wg-caption h3{white-space:normal;overflow-wrap:anywhere;line-height:1.6}
+  .works-featured .wg-caption p{line-height:1.8;overflow-wrap:anywhere}
+
+  /* ============ 图片灯箱 ============ */
+  .lightbox{
+    position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;
+    background:rgba(0,0,0,.88);padding:20px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:92vw;max-height:86vh;border-radius:12px;border:1px solid var(--stroke-strong);box-shadow:var(--shadow-lg)}
+  .lightbox-close{
+    position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--stroke-strong);background:var(--panel);color:var(--text);font-size:18px;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+  }
+
+  /* ============ 页脚 ============ */
+  footer{border-top:1px solid var(--stroke);margin-top:60px;padding:26px 20px 34px;text-align:center;color:var(--muted);font-size:13px;background:var(--bg-1)}
+  footer .heart{color:var(--gold);text-shadow:var(--glow-gold)}
+
+  /* ============ 返回顶部 / Toast ============ */
+  .to-top{
+    position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:13px;
+    border:1px solid var(--stroke-strong);background:var(--panel);color:var(--yellow);cursor:pointer;
+    box-shadow:var(--shadow-lg),var(--glow);display:flex;align-items:center;justify-content:center;
+    opacity:0;visibility:hidden;transform:translateY(10px);transition:all .25s ease;z-index:90;
+  }
+  .to-top.show{opacity:1;visibility:visible;transform:none}
+  .to-top svg{width:20px;height:20px}
+  #toast{
+    position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);
+    background:var(--panel-solid);color:var(--yellow);padding:11px 20px;border-radius:10px;font-size:14px;
+    border:1px solid var(--stroke-strong);opacity:0;visibility:hidden;transition:all .25s ease;z-index:200;box-shadow:var(--shadow-lg),var(--glow);
+  }
+  #toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+
+  /* ============ 进入动画 ============ */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+  .reveal.visible{opacity:1;transform:none}
+  /* FadeContent 风格：进入视口时带模糊淡入（时长/延迟/缓动可用 --fc-dur/--fc-delay/--fc-ease 覆盖） */
+  .reveal[data-blur]{opacity:0;transform:translateY(26px);filter:blur(12px);transition:opacity var(--fc-dur,.9s) var(--fc-ease,cubic-bezier(.22,.61,.36,1)),transform var(--fc-dur,.9s) var(--fc-ease,cubic-bezier(.22,.61,.36,1)),filter var(--fc-dur,.9s) var(--fc-ease,cubic-bezier(.22,.61,.36,1));transition-delay:var(--fc-delay,0ms)}
+  .reveal[data-blur].visible{opacity:1;transform:none;filter:blur(0)}
+
+  /* ============ 平板（≥640px） ============ */
+  @media(min-width:640px){
+    body{font-size:15.5px}
+    .topbar-inner{padding:8px 20px}
+    .hero{padding:128px 20px 72px}
+    .hero-inner{padding:0 20px}
+    .hero-screen{min-height:calc(100vh - 128px);min-height:calc(100svh - 128px)}
+    .sig-svg{max-width:640px;transform:translateX(24px) rotate(-2deg)}
+    .name-row{flex-direction:row;align-items:center;gap:16px}
+    .name-block{width:auto;text-align:center}
+    .sig-line{justify-content:flex-start}
+    .avatar-wrap{margin-left:14px}
+    #typed{font-size:19px}
+    .sec-head h2{font-size:30px}
+    .stat-card{padding:26px 22px}
+    .stat-card .num{font-size:34px}
+    .card{padding:28px}
+    .card h3{font-size:18.5px}
+    .skill-cat{padding:26px}
+    .edu-card{padding:30px}
+    .cert-card{padding:24px}
+  }
+
+  /* ============ 桌面（≥820px） ============ */
+  @media(min-width:820px){
+    .stats{grid-template-columns:repeat(4,1fr);gap:16px}
+    .skills-grid{grid-template-columns:1fr 1fr;gap:22px}
+    .cert-grid{grid-template-columns:repeat(2,1fr);gap:20px}
+    .hobbies-grid{grid-template-columns:repeat(3,1fr);gap:20px}
+    main{padding:0 20px}
+  }
+
+  /* ============ 减少动效 ============ */
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+    .reveal[data-blur]{filter:blur(0)}
+    .scan-sweep,#fx{display:none}
+  }
+
+  /* ============ 个人名片卡（React Bits ProfileCard 移植） ============ */
+  .pc-card-wrapper{
+    --pointer-x:50%;--pointer-y:50%;--pointer-from-top:.5;--pointer-from-left:.5;
+    --card-opacity:0;--rotate-x:0deg;--rotate-y:0deg;
+    --behind-glow-color:rgba(125,190,255,.55);--behind-glow-size:55%;
+    --inner-gradient:linear-gradient(160deg,#2b3a66 0%,#274b74 55%,#71c4ff 100%);
+    --sun-1:hsl(210,90%,72%);--sun-2:hsl(240,80%,76%);--sun-3:hsl(275,70%,78%);
+    --sun-4:hsl(190,90%,72%);--sun-5:hsl(220,85%,70%);--sun-6:hsl(170,70%,74%);
+    --card-radius:24px;
+    perspective:600px;position:relative;transform:translate3d(0,0,.1px);
+  }
+  .pc-card-wrapper:hover,.pc-card-wrapper.active{--card-opacity:1}
+  .pc-behind{
+    position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(circle at var(--pointer-x) var(--pointer-y),var(--behind-glow-color) 0%,transparent var(--behind-glow-size));
+    filter:blur(42px) saturate(1.1);opacity:calc(.8*var(--card-opacity));transition:opacity .2s ease;
+  }
+  .pc-card-shell{position:relative;z-index:1}
+  .pc-card{
+    position:relative;width:min(64vw,300px);aspect-ratio:.718;border-radius:var(--card-radius);
+    background:#0a0e1c;box-shadow:0 14px 44px rgba(0,0,0,.55),0 0 0 1px rgba(150,185,255,.14);
+    transition:transform 1s ease;transform:translateZ(0) rotateX(0) rotateY(0);
+    backface-visibility:hidden;overflow:hidden;isolation:isolate;cursor:zoom-in;
+  }
+  .pc-card:hover,.pc-card.active{transition:none;transform:translateZ(0) rotateX(var(--rotate-y)) rotateY(var(--rotate-x))}
+  .pc-card-shell.entering .pc-card{transition:transform .18s ease-out}
+  .pc-inside{position:absolute;inset:0;border-radius:var(--card-radius);background:var(--inner-gradient);overflow:hidden}
+  .pc-avatar{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;
+    display:block;border-radius:var(--card-radius);
+    transform:scale(1.08) translate3d(calc((var(--pointer-from-left) - .5)*10px),calc((var(--pointer-from-top) - .5)*10px),0);
+    will-change:transform;transition:transform .14s ease-out;
+  }
+  .pc-shine{
+    position:absolute;inset:0;border-radius:var(--card-radius);mix-blend-mode:color-dodge;opacity:.12;
+    background-image:
+      repeating-linear-gradient(0deg,var(--sun-1) 0%,var(--sun-2) 16.66%,var(--sun-3) 33.33%,var(--sun-4) 50%,var(--sun-5) 66.66%,var(--sun-6) 83.33%,var(--sun-1) 100%),
+      radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y),rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 55%);
+    background-size:500% 500%,100% 100%;background-position:0 0,center;animation:holo-bg 16s linear infinite;
+  }
+  .pc-card:hover .pc-shine,.pc-card.active .pc-shine{animation-play-state:paused}
+  .pc-glare{
+    position:absolute;inset:0;border-radius:var(--card-radius);mix-blend-mode:overlay;opacity:.18;
+    background:radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y),hsl(210,30%,88%) 0%,hsla(210,40%,20%,.6) 90%);
+  }
+  .pc-details{position:absolute;top:7%;left:0;right:0;z-index:3;text-align:center;padding:0 14px;pointer-events:none}
+  .pc-details h3{
+    margin:0;font-weight:700;font-size:clamp(20px,6vw,26px);letter-spacing:1px;
+    background:linear-gradient(to bottom,#fff,#cfe0ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    filter:drop-shadow(0 1px 6px rgba(0,0,0,.4));
+  }
+  .pc-details p{margin:3px 0 0;font-size:12.5px;font-weight:600;color:#dbe7ff;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+  .pc-user-info{
+    position:absolute;left:14px;right:14px;bottom:14px;z-index:3;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:rgba(255,255,255,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:8px 10px;
+  }
+  .pc-user-details{display:flex;align-items:center;gap:9px;min-width:0}
+  .pc-mini-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;border:1px solid rgba(255,255,255,.2);flex-shrink:0}
+  .pc-mini-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 22%;border-radius:50%;display:block}
+  .pc-user-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .pc-handle{font-size:12.5px;font-weight:600;color:#fff;line-height:1;white-space:nowrap}
+  .pc-status{font-size:11px;color:rgba(255,255,255,.78);line-height:1;white-space:nowrap}
+  .pc-contact-btn{
+    flex-shrink:0;border:1px solid rgba(255,255,255,.22);border-radius:9px;padding:9px 13px;font-size:12px;font-weight:600;
+    color:#fff;cursor:pointer;background:rgba(255,255,255,.12);font-family:inherit;transition:all .2s ease;
+  }
+  .pc-contact-btn:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.22);transform:translateY(-1px)}
+  @keyframes holo-bg{0%{background-position:0 0,center}100%{background-position:100% 0,center}}
+
+  /* ============ 进入网站 引导层 ============ */
+  .enter-gate{
+    position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:color-mix(in srgb,var(--bg-0) 72%,transparent);
+    -webkit-backdrop-filter:blur(8px) saturate(140%);
+    backdrop-filter:blur(8px) saturate(140%);
+    transition:opacity .55s ease,visibility .55s ease;
+  }
+  .enter-gate.hidden{opacity:0;visibility:hidden;pointer-events:none}
+  .enter-inner{
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;max-width:480px;
+    animation:enterUp .7s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes enterUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .enter-avatar{
+    height:200px;width:auto;display:block;border-radius:22px;
+    border:2px solid var(--stroke-strong);box-shadow:var(--glow-gold),var(--shadow-lg);
+    animation:enterFloat 3.6s ease-in-out infinite;
+  }
+  @keyframes enterFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .enter-name{
+    font-family:var(--sig);font-size:56px;font-weight:700;line-height:1.1;margin:0;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 20px rgba(255,214,10,.35));
+  }
+  .enter-tag{font-size:14.5px;color:var(--text-soft);margin:0}
+  .enter-btn{font-size:16px;padding:13px 36px}
+
+  /* ============ 打印 ============ */
+  @media print{
+    .topbar,.to-top,#toast,.hero-cta .btn-ghost,#fx,.scanlines,.scan-sweep,.enter-gate,.motto{display:none!important}
+    html{background:#fff!important}
+    body{background:#fff;color:#000;font-size:12px}
+    .hero{background:#fff;border:none;padding:16px 0}
+    .hero-screen{min-height:0!important}
+    .ip-stage{display:none!important}
+    .sig-svg{filter:none!important;animation:none!important;transform:none!important}
+    .sig-text{fill:#000!important;stroke:none!important}
+    .sig-flourish,.sig-flourish2{stroke:#000!important}
+    .sig-caption{color:#000!important;text-shadow:none!important}
+    .hero-topline{display:none!important}
+    .name-row{margin:0!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:32px!important}
+    .name-block{flex:none!important;width:auto!important}
+    .avatar-wrap{order:-1!important;transform:none!important;margin-left:0!important}
+    .sig-svg{max-width:260px!important}
+    .pc-card{background:none!important;box-shadow:none!important}
+    .pc-behind,.pc-shine,.pc-glare,.pc-details,.pc-user-info{display:none!important}
+    .pc-avatar{transform:none!important}
+    .name-title{background:none!important;color:#000!important;border:1px solid #ccc!important;box-shadow:none!important}
+    .name-title::before{background:#000!important;box-shadow:none!important}
+    .sec-head h2{color:#000!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;filter:none!important}
+    .sec-head .kicker{color:#000!important;text-shadow:none!important}
+    .sec-head .rule{background:#000!important;box-shadow:none!important}
+    .stat-card .num,#typed{color:#000!important;-webkit-text-fill-color:#000!important;background:none!important;text-shadow:none!important;filter:none!important}
+    #typed{text-shadow:none!important}
+    .cursor{display:none}
+    main{max-width:100%;padding:0}
+    section{padding:18px 0}
+    .card,.stat-card,.skill-cat,.edu-card,.cert-card,.hobby-card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;background:#fff}
+    .reveal{opacity:1;transform:none}
+    .reveal[data-blur]{filter:blur(0)}
+    .accordion-gallery{flex-direction:column;height:auto;gap:0}
+    .ag-item{flex:none;height:auto;break-inside:avoid;border:none;box-shadow:none;break-after:page;page-break-after:always}
+    .ag-item:last-child{break-after:auto;page-break-after:auto}
+    .ag-media{position:static}
+    .ag-media img{position:static;display:block;width:100%;height:auto;object-fit:contain}
+    .ag-scrim,.ag-zoom,.ag-label{display:none}
+    a{color:#000!important}
+    .badge.hot{background:#eee!important;color:#000!important}
+
+    .tech span,.chip{color:#000!important;border-color:#ccc!important}
+    .tab-btn[aria-selected="true"]{background:#eee!important;color:#000!important}
+    .card-media::after{display:none}
+    .game-launch-wrap{display:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- 进入网站 引导层 -->
+<div class="enter-gate" id="enterGate">
+  <div class="enter-inner">
+    <img class="enter-avatar" src="logo2.jpg" alt="曾烽玲 3D 个人IP形象" data-i18n-alt="avatarAlt" decoding="async" fetchpriority="high">
+    <h1 class="enter-name" data-i18n="enterName">曾烽玲</h1>
+    <p class="enter-tag" data-i18n="enterTag">经济学本科在读 · AI 应用探索</p>
+    <button class="btn btn-primary enter-btn" id="enterBtn" type="button" data-i18n="enterBtn">进入网站</button>
+  </div>
+</div>
+
+
+
+<!-- 个人座右铭 · 背景水印 -->
+<div class="motto" aria-hidden="true"><div class="motto-inner"><span class="motto-col">以文载道</span><span class="motto-col">用心为事</span></div></div>
+
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="scan-sweep" aria-hidden="true"></div>
+
+<nav class="topbar" aria-label="主导航">
+  <div class="topbar-inner">
+    <span class="brand"><span data-i18n="brandName">曾烽玲</span><span class="dot">.</span></span>
+    <div class="nav-links" id="navLinks" role="navigation">
+      <a href="#highlights" data-i18n="navHighlights">亮点</a>
+      <a href="#experience" data-i18n="navExperience">经历</a>
+      <a href="#skills" data-i18n="navSkills">技能</a>
+      <a href="#education" data-i18n="navEducation">教育</a>
+      <a href="#certificates" data-i18n="navCertificates">证书</a>
+      <a href="#works" data-i18n="navWorks">作品</a>
+      <a href="#hobbies" data-i18n="navHobbies">兴趣</a>
+    </div>
+    <div class="topbar-actions">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="切换语言" title="切换语言" data-i18n-aria="langAria" data-i18n-title="langAria">EN</button>
+      <div class="palette-wrap">
+        <div class="palette-backdrop" id="paletteBackdrop" aria-hidden="true"></div>
+        <button class="icon-btn" id="paletteBtn" aria-label="调色盘" title="调色盘" data-i18n-aria="paletteAria" data-i18n-title="paletteAria" aria-expanded="false" aria-controls="palettePanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="9.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="7" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="9.5" r="1.3" fill="currentColor" stroke="none"/><path d="M4.5 17c1.4 1 2.9 1.5 4.5 1.5"/></svg>
+        </button>
+        <div class="palette-panel" id="palettePanel" role="group" aria-label="调色盘" data-i18n-aria="paletteAria">
+          <div class="palette-sheet-head">
+            <span class="palette-sheet-title" data-i18n="paletteAria">调色盘</span>
+            <button class="palette-sheet-close" id="paletteClose" type="button" aria-label="关闭调色盘" data-i18n-aria="paletteClose">×</button>
+          </div>
+          <div class="palette-label" data-i18n="paletteName">大名颜色</div>
+          <div class="swatches" id="nameSwatches"></div>
+          <label class="palette-custom"><span data-i18n="paletteCustom">自定义</span> <input type="color" id="nameCustom" value="#ffd60a" aria-label="大名自定义颜色" data-i18n-aria="paletteCustomName"></label>
+          <div class="palette-label" style="margin-top:12px" data-i18n="paletteTitle">标题颜色</div>
+          <div class="swatches" id="titleSwatches"></div>
+          <label class="palette-custom"><span data-i18n="paletteCustom">自定义</span> <input type="color" id="titleCustom" value="#4ade80" aria-label="标题自定义颜色" data-i18n-aria="paletteCustomTitle"></label>
+        </div>
+      </div>
+      <button class="icon-btn" id="printBtn" aria-label="打印 / 导出 PDF" title="打印 / 导出 PDF" data-i18n-aria="printAria" data-i18n-title="printAria">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </button>
+    </div>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="导航菜单" data-i18n-aria="navMenu" aria-expanded="false" aria-controls="navLinks">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="hero-ip-bg" id="heroIpBg" aria-hidden="true">
+    <div class="ip-bg-layer ip-bg-0 on"></div>
+    <div class="ip-bg-layer ip-bg-1"></div>
+    <div class="ip-bg-layer ip-bg-2"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-screen">
+    <div class="hero-topline">
+      <span class="pill"><span class="live"></span> <span data-i18n="pillStatus">本科在读 · 探索职业方向</span></span>
+      <span class="terminal"><span class="prompt">$</span> status <span class="ok">▸ OPEN_TO_INTERN</span></span>
+    </div>
+        <section class="ip-stage" id="ipStage" aria-label="3D IP 形象" data-i18n-aria="ipAria">
+      <span class="ip-brand" data-i18n="ipSectionTitle">我的AI形象</span>
+      <div class="ip-deck" id="ipDeck" aria-live="polite"></div>
+      <div class="ip-info">
+        <span class="ip-name" id="ipName">炫酷滑板男孩</span>
+        <span class="ip-role" id="ipRole">街头 · 速度 · 自由</span>
+      </div>
+      <div class="ip-nav">
+        <button class="ip-arrow" id="ipPrev" type="button" aria-label="上一个 IP 形象" data-i18n-aria="ipPrevAria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <div class="ip-dots" id="ipDots"></div>
+        <button class="ip-arrow" id="ipNext" type="button" aria-label="下一个 IP 形象" data-i18n-aria="ipNextAria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+      <a class="ip-more" href="#nameRow"><span data-i18n="ipMore">进入简历</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </section>
+    
+    
+    </div>
+    
+    <div class="name-row" id="nameRow">
+      <div class="name-block">
+        <div class="sig-line">
+          <svg class="sig-svg" viewBox="0 0 420 160" role="img" aria-label="曾烽玲 艺术签名" data-i18n-aria="sigAria">
+            <defs>
+              <linearGradient id="sigGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ffe14d"/>
+                <stop offset="55%" stop-color="#ffd60a"/>
+                <stop offset="100%" stop-color="#ffb800"/>
+              </linearGradient>
+              <path id="sigArc" d="M14,110 C120,64 300,68 406,100"/>
+            </defs>
+            <text class="sig-text"><textPath href="#sigArc" startOffset="4%">曾烽玲</textPath></text>
+            <path class="sig-flourish" d="M20,132 C130,112 280,116 402,126"/>
+            <path class="sig-flourish2" d="M18,124 C120,104 260,108 388,118"/>
+          </svg>
+        </div>
+        <div class="sig-caption" data-i18n="pcName">曾烽玲</div>
+        <div class="name-title" data-i18n="nameTitle">在读大学生 正在寻找机遇的身影</div>
+      </div>
+      <div class="avatar-wrap">
+        <div class="pc-card-wrapper" id="profileCard">
+          <div class="pc-behind"></div>
+          <div class="pc-card-shell">
+            <section class="pc-card">
+              <div class="pc-inside">
+                <img class="pc-avatar" src="ai%20logo.jpg" alt="曾烽玲 3D 个人IP形象" data-i18n-alt="avatarAlt" loading="eager" decoding="async" fetchpriority="high">
+                <div class="pc-shine"></div>
+                <div class="pc-glare"></div>
+                <div class="pc-details">
+                  <h3 data-i18n="pcName">曾烽玲</h3>
+                  <p data-i18n="pcRole">经济学本科生 · AI 应用实践</p>
+                </div>
+                <div class="pc-user-info">
+                  <div class="pc-user-details">
+                    <div class="pc-mini-avatar"><img src="ai%20logo.jpg" alt="" loading="lazy" decoding="async"></div>
+                    <div class="pc-user-text">
+                      <div class="pc-handle">@fengling</div>
+                      <div class="pc-status" data-i18n="pcStatus">探索经济学 × AI</div>
+                    </div>
+                  </div>
+                  <button class="pc-contact-btn" id="pcContact" type="button" aria-label="联系曾烽玲" data-i18n-aria="pcContactAria" data-i18n="pcContact">联系我</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="type-wrap"><span id="typed"></span><span class="cursor"></span></div>
+    <p class="desc" data-i18n="desc">经济学本科在读，希望探索经济学与 AI 相结合的职业方向。目前使用 AI agent 进行编程、网站开发和小游戏制作，也会制作 PPT。通过试用生成结果、反馈问题与需求，让 AI 持续迭代作品。在第十九届先进机器人及仿真技术大赛水中机器鱼仿真组障碍竞速个人赛中，获得山西赛区二等奖。</p>
+    <div class="badges">
+      <span class="badge hot" data-i18n="badgeCerts">11 项 AI 证书展示</span>
+      <span class="badge" data-i18n="badgeData">AI 编程</span>
+      <span class="badge" data-i18n="badgePrompt">Vibe Coding</span>
+      <span class="badge" data-i18n="badgeLLM">网站与小游戏</span>
+      <span class="badge">PPT</span>
+      <span class="badge" data-i18n="badgeEcon">经济学</span>
+    </div>
+    <div class="hero-contact-meta" data-i18n-html="hometown"><b>我的家乡</b>：江西赣州</div>
+    <div class="traits" id="traits"></div>
+    <div class="hero-cta">
+      <button class="btn btn-primary" id="copyEmail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+        <span data-i18n="copyEmail">复制邮箱</span>
+      </button>
+      <a class="btn btn-ghost" href="tel:15170700119">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        15170700119
+      </a>
+      <button class="btn btn-ghost" id="printCta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span data-i18n="printCta">导出 PDF</span>
+      </button>
+    </div>
+    <section class="contact-details" aria-labelledby="contactHeading">
+      <div class="contact-accounts">
+        <h2 id="contactHeading" data-i18n="contactHeading">联系方式</h2>
+        <p><span data-i18n="wechatLabel">微信号</span>：<span>wxid-2008008</span></p>
+        <p><span data-i18n="qqLabel">QQ 号</span>：<span>991903898</span></p>
+        <p><span data-i18n="phoneLabel">手机号</span>：<a href="tel:15170700119">15170700119</a></p>
+        <p class="contact-hint" data-i18n="wechatHint">使用微信扫描二维码添加好友，点击图片可放大。</p>
+      </div>
+      <button class="wechat-qr" id="wechatQr" type="button" aria-label="放大微信二维码" data-i18n-aria="wechatQrLabel">
+        <img src="assets/wechat-wxid-2008008-qr.jpg" alt="微信 wxid-2008008 的好友二维码" data-i18n-alt="wechatQrAlt" width="828" height="1206" loading="lazy" decoding="async">
+      </button>
+    </section>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <p>© <span id="year"></span> <span data-i18n-html="footer1">曾烽玲 · 用 <span class="heart">♥</span> 打造 · 更新于 2026 年 11 月</span></p>
+  <p style="margin-top:6px" data-i18n="footer2">山西财经大学 · 经济学院 · 经济学本科在读</p>
+  <p style="max-width:780px;margin:12px auto 0;padding:0 16px" data-i18n="sourceNote">内容依据：个人经历、技能与职业意愿由本人确认；获奖及证书信息依据本人提供的图片，未作公开渠道独立核验。</p>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="返回顶部" data-i18n-aria="toTopAria">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览" data-i18n-aria="lightboxAria">
+  <img id="lightboxImg" src="" alt="">
+  <button class="lightbox-close" id="lightboxClose" aria-label="关闭预览" data-i18n-aria="lightboxClose">✕</button>
+</div>
+
+<script>
+/* ============ 简历数据 ============ */
+const resume = {
+  "name": "曾烽玲",
+  "title": "经济学本科在读 / AI 编程与应用实践 / 探索经济学 × AI 职业方向",
+  "contact": {
+    "emailLocal": "991903898",
+    "emailDomain": "qq.com",
+    "phone": "15170700119",
+    "phoneHref": "15170700119",
+    "wechat": "wxid-2008008",
+    "qq": "991903898",
+    "wechatQr": "assets/wechat-wxid-2008008-qr.jpg",
+    "linkedin": null,
+    "github": null
+  },
+  "traits": [
+    "记忆力强",
+    "学习快",
+    "意志力强",
+    "MBTI: INTJ"
+  ],
+  "highlights": [
+    {
+      "num": "二等奖",
+      "label": "山西赛区 · 水中机器鱼仿真组",
+      "sub": "第十九届先进机器人及仿真技术大赛 · 个人赛 · 障碍竞速"
+    },
+    {
+      "num": "11 项",
+      "label": "AI 学习与认证",
+      "sub": "训练师 ×2 · Apsara Clouder ×5 · AI 大学堂 ×4；见下方证书图片"
+    },
+    {
+      "num": "6—8 月",
+      "label": "2026 年集中学习",
+      "sub": "本人自述；部分证书于 9 月取得"
+    },
+    {
+      "num": "AI × Econ",
+      "label": "职业探索方向",
+      "sub": "希望从事经济学与 AI 相结合的职业"
+    }
+  ],
+  "experienceTabs": [
+    {
+      "id": "projects",
+      "label": "竞赛与学习",
+      "items": [
+        {
+          "title": "第十九届先进机器人及仿真技术大赛",
+          "role": "参赛者 · 山西财经大学",
+          "period": "2026 年 11 月 10 日 · 证书落款日期",
+          "tech": [
+            "水中机器鱼仿真",
+            "个人赛 · 障碍竞速",
+            "山西赛区二等奖"
+          ],
+          "bullets": [
+            "将学习的 AI 技能用于本次参赛（本人自述）。",
+            "参加第十九届先进机器人及仿真技术大赛<b>水中机器鱼仿真组（个人赛 · 障碍竞速）</b>，参赛单位为山西财经大学。",
+            "获得<b>山西赛区二等奖</b>，指导教师为肖宁。"
+          ],
+          "result": "获得山西赛区二等奖"
+        },
+        {
+          "title": "阿里云 Apsara Clouder 学习与认证",
+          "role": "课程学习与认证",
+          "period": "2026 年 · 6—8 月集中学习，部分证书于 9 月取得",
+          "tech": [
+            "课程学习",
+            "证书展示"
+          ],
+          "bullets": [
+            "提供 5 张阿里云 Apsara Clouder 专项技能认证书，具体认证主题见作品集。",
+            "相关技术仍在学习中；课程认证不作为独立项目实操能力的证明。"
+          ],
+          "result": "获得阿里云 Apsara Clouder 专项技能认证书 ×5"
+        },
+        {
+          "title": "人工智能训练师课程与认证",
+          "role": "课程学习与认证",
+          "period": "2026 年 · 6—8 月集中学习，部分证书于 9 月取得",
+          "tech": [
+            "课程学习",
+            "证书展示"
+          ],
+          "bullets": [
+            "提供初级、高级人工智能训练师证书各 1 张，图片记载完成相应培训课程且认证合格。",
+            "相关技术仍在学习中；课程认证不作为独立项目实操能力的证明。"
+          ],
+          "result": "获得阿里达摩院人工智能训练师证书 ×2"
+        },
+        {
+          "title": "科大讯飞 AI 大学堂学习与认证",
+          "role": "课程学习与认证",
+          "period": "2026 年 · 6—8 月集中学习，部分证书于 9 月取得",
+          "tech": [
+            "课程学习",
+            "证书展示"
+          ],
+          "bullets": [
+            "提供 4 张科大讯飞 AI 大学堂认证书，主题为 Prompt、微调、智能体与 RAG。",
+            "相关技术仍在学习中；课程认证不作为独立项目实操能力的证明。"
+          ],
+          "result": "获得科大讯飞 AI 大学堂认证书 ×4"
+        }
+      ]
+    },
+    {
+      "id": "games",
+      "label": "AI 游戏项目",
+      "items": [
+        {
+          "title": "AI 工具制作小游戏：飞机大战",
+          "role": "AI 辅助制作 · 试用与反馈迭代",
+          "period": "2026 年 8 月 — 2026 年 9 月",
+          "tech": [
+            "WorkBuddy",
+            "Trae",
+            "Codex",
+            "Vibe Coding"
+          ],
+          "bullets": [
+            "使用 WorkBuddy、Trae、Codex 等 AI agent 制作小游戏（本人自述）。",
+            "尝试运行生成结果，将发现的问题与修改需求反馈给 AI，再让 AI 继续优化。"
+          ],
+          "result": "作品已收录，可通过下方入口试玩",
+          "img": "game-plane.jpg",
+          "mediaClass": "game-shot",
+          "game": {
+            "href": "飞机大战claude code/index.html",
+            "label": "开始游戏 · 飞机大战"
+          }
+        },
+        {
+          "title": "AI 工具制作小游戏：坦克大战",
+          "role": "AI 辅助制作 · 试用与反馈迭代",
+          "period": "2026 年 8 月 — 2026 年 9 月",
+          "tech": [
+            "WorkBuddy",
+            "Trae",
+            "Codex",
+            "Vibe Coding"
+          ],
+          "bullets": [
+            "使用 WorkBuddy、Trae、Codex 等 AI agent 制作小游戏（本人自述）。",
+            "尝试运行生成结果，将发现的问题与修改需求反馈给 AI，再让 AI 继续优化。"
+          ],
+          "result": "作品已收录，可通过下方入口试玩",
+          "img": "game-tank.jpg",
+          "mediaClass": "game-shot",
+          "game": {
+            "href": "坦克大战/index.html",
+            "label": "开始游戏 · 坦克大战"
+          }
+        }
+      ]
+    },
+    {
+      "id": "campus",
+      "label": "校园与课外",
+      "items": [
+        {
+          "title": "高中学习经历",
+          "role": "高中阶段 · 江西省上犹中学",
+          "period": "2023 — 2026",
+          "tech": [
+            "物理",
+            "化学",
+            "生物"
+          ],
+          "bullets": [
+            "就读于江西省上犹中学，选科组合为物理、化学、生物（本人自述）。"
+          ],
+          "result": null
+        },
+        {
+          "title": "书法与传统文化",
+          "role": "长期兴趣",
+          "period": "小学三年级起 · 学习 5 年",
+          "tech": [
+            "书法",
+            "传统文化",
+            "临帖",
+            "春联创作"
+          ],
+          "bullets": [
+            "从小学三年级开始学习书法，学习 5 年，练习过硬笔楷书、硬笔行书、毛笔楷书与毛笔行书（本人自述）。",
+            "能够独立临帖、书写春联。"
+          ],
+          "result": null
+        },
+        {
+          "title": "舞台与表演实践",
+          "role": "高中阶段 · 话剧 / 配音 / 小品",
+          "period": "高一 — 高三",
+          "tech": [
+            "话剧表演",
+            "英语配音",
+            "小品表演"
+          ],
+          "bullets": [
+            "高一在语文课上出演《雷雨》（本人自述）。",
+            "高二参加英语配音表演，高三参加元旦迎新会小品表演。"
+          ],
+          "result": null
+        }
+      ]
+    },
+    {
+      "id": "volunteer",
+      "label": "志愿者服务项目",
+      "items": [
+        {
+          "img": "a1.jpg",
+          "title": "赛艇赛事扶船志愿服务",
+          "role": "扶船志愿者",
+          "period": "2026 年 · 江西省青少年赛艇锦标赛",
+          "tech": [
+            "扶船",
+            "赛事志愿服务"
+          ],
+          "bullets": [
+            "参加 2026 年江西省青少年赛艇锦标赛志愿服务，实际承担扶船工作（本人自述）。"
+          ],
+          "result": null
+        },
+        {
+          "img": "worek_5.jpg",
+          "title": "志愿服务证书",
+          "role": "志愿者服务证明",
+          "period": "2026 年 · 江西省青少年赛艇锦标赛",
+          "tech": [
+            "志愿者证书"
+          ],
+          "bullets": [
+            "所提供的志愿者证书载明参与 2026 年江西省青少年赛艇锦标赛志愿服务。"
+          ],
+          "result": null
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "categories": [
+      {
+        "title": "目前会用 · 本人自述",
+        "chips": [
+          "AI 编程",
+          "Vibe Coding",
+          "PPT 制作",
+          "网站开发",
+          "小游戏制作"
+        ]
+      },
+      {
+        "title": "使用过的 AI 工具",
+        "chips": [
+          "WorkBuddy",
+          "Trae",
+          "Codex"
+        ]
+      },
+      {
+        "title": "正在学习 · 尚未正式用于项目",
+        "chips": [
+          "Python",
+          "Pandas",
+          "NumPy",
+          "Matplotlib",
+          "计量经济建模",
+          "RAG",
+          "机器学习",
+          "模型微调"
+        ]
+      },
+      {
+        "title": "实践方式",
+        "chips": [
+          "生成作品",
+          "试用结果",
+          "反馈问题",
+          "AI 迭代优化"
+        ]
+      }
+    ]
+  },
+  "education": {
+    "school": "山西财经大学 · 经济学院",
+    "major": "经济学 · 本科在读",
+    "period": "2026 年 9 月 — 预计 2030 年 6 月",
+    "location": "山西太原",
+    "bullets": [
+      "就读于山西财经大学经济学院，经济学本科在读（本人自述）。",
+      "职业兴趣：探索经济学专业与 AI 相结合的方向。",
+      "毕业于江西省上犹中学，选科组合为物理、化学、生物。"
+    ]
+  },
+  "certificates": [
+    {
+      "icon": "🏅",
+      "title": "第十九届先进机器人及仿真技术大赛 · 山西赛区二等奖",
+      "sub": "水中机器鱼仿真组（个人赛 · 障碍竞速） · 2026.11.10"
+    },
+    {
+      "icon": "🏅",
+      "title": "人工智能训练师证书",
+      "sub": "阿里达摩院认证 · 2 项"
+    },
+    {
+      "icon": "🏅",
+      "title": "阿里云 Apsara Clouder 专项技能认证书",
+      "sub": "阿里云认证 · 5 项"
+    },
+    {
+      "icon": "🏅",
+      "title": "科大讯飞 AI 大学堂认证书",
+      "sub": "科大讯飞认证 · 4 项"
+    }
+  ],
+  "works": [
+    {
+      "layout": "grid",
+      "featured": true,
+      "label": "竞赛成果 · 山西赛区二等奖",
+      "items": [
+        {
+          "img": "第十九届先进机器人及仿真技术大赛获奖证书.jpg",
+          "title": "第十九届先进机器人及仿真技术大赛获奖证书",
+          "sub": "水中机器鱼仿真组（个人赛 · 障碍竞速）｜曾烽玲 · 山西财经大学｜山西赛区二等奖 · 2026 年 11 月 10 日"
+        }
+      ]
+    },
+    {
+      "layout": "grid",
+      "label": "AI 训练师证书",
+      "items": [
+        {
+          "img": "worek_1.jpg",
+          "title": "初级人工智能训练师证书",
+          "sub": "阿里达摩院认证 · 本人提供图片"
+        },
+        {
+          "img": "worek_2.jpg",
+          "title": "高级人工智能训练师证书",
+          "sub": "阿里达摩院认证 · 本人提供图片"
+        }
+      ]
+    },
+    {
+      "label": "阿里云 Apsara Clouder 专项技能认证书",
+      "items": [
+        {
+          "img": "worek_3.jpg",
+          "title": "基于通义灵码实现高效 AI 编码实践",
+          "sub": "阿里云认证 · 本人提供图片"
+        },
+        {
+          "img": "worek_4.jpg",
+          "title": "RAG 应用构建及优化",
+          "sub": "阿里云认证 · 本人提供图片"
+        },
+        {
+          "img": "worek_6.jpg",
+          "title": "基于百炼平台构建智能体应用",
+          "sub": "阿里云认证 · 本人提供图片"
+        },
+        {
+          "img": "worek_7.jpg",
+          "title": "利用大模型提升内容生产能力",
+          "sub": "阿里云认证 · 本人提供图片"
+        },
+        {
+          "img": "worek_8.jpg",
+          "title": "基于 PAI ArtLab 的 AIGC 设计基础",
+          "sub": "阿里云认证 · 本人提供图片"
+        }
+      ]
+    },
+    {
+      "label": "科大讯飞 AI 大学堂认证书",
+      "items": [
+        {
+          "img": "worek_9.jpg",
+          "title": "Prompt 工程师认证",
+          "sub": "科大讯飞认证 · 本人提供图片"
+        },
+        {
+          "img": "worek_10.jpg",
+          "title": "微调工程师认证",
+          "sub": "科大讯飞认证 · 本人提供图片"
+        },
+        {
+          "img": "worek_11.jpg",
+          "title": "智能体工程师认证",
+          "sub": "科大讯飞认证 · 本人提供图片"
+        },
+        {
+          "img": "worek_12.jpg",
+          "title": "RAG 工程师认证",
+          "sub": "科大讯飞认证 · 本人提供图片"
+        }
+      ]
+    }
+  ],
+  "hobbies": [
+    {
+      "icon": "🎵",
+      "title": "音乐",
+      "sub": "国风 · 深情 · 治愈 · 忧郁",
+      "desc": "钟爱国风、深情、治愈、忧郁风格的音乐，常听周杰伦与林俊杰。",
+      "tags": [
+        "国风",
+        "深情",
+        "治愈",
+        "忧郁"
+      ],
+      "songs": [
+        {
+          "singer": "周杰伦",
+          "tracks": "《青花瓷》《七里香》《晴天》《稻香》《兰亭序》"
+        },
+        {
+          "singer": "林俊杰",
+          "tracks": "《江南》《曹操》《修炼爱情》《一千年以后》《不为谁而作的歌》"
+        }
+      ]
+    },
+    {
+      "icon": "✍️",
+      "title": "书法",
+      "sub": "小学三年级起 · 系统练习 5 年",
+      "desc": "从小学三年级开始学习书法，学习 5 年，练习硬笔和毛笔的楷书、行书，能够独立临帖与书写春联（本人自述）。",
+      "tags": [
+        "硬笔楷书",
+        "硬笔行书",
+        "毛笔楷书",
+        "毛笔行书",
+        "独立临帖",
+        "春联创作"
+      ]
+    },
+    {
+      "icon": "🎭",
+      "title": "艺术",
+      "sub": "话剧 · 英语配音 · 小品表演",
+      "desc": "高中期间参与《雷雨》、英语配音与元旦小品表演（本人自述）。",
+      "tags": [
+        "《雷雨》",
+        "英语配音",
+        "小品表演"
+      ]
+    }
+  ]
+};
+
+/* ============ 英文简历数据 ============ */
+const resumeEn = {
+  "name": "Fengling Zeng",
+  "title": "Economics Undergraduate / AI-assisted Development / Exploring Economics × AI Careers",
+  "contact": {
+    "emailLocal": "991903898",
+    "emailDomain": "qq.com",
+    "phone": "15170700119",
+    "phoneHref": "15170700119",
+    "wechat": "wxid-2008008",
+    "qq": "991903898",
+    "wechatQr": "assets/wechat-wxid-2008008-qr.jpg",
+    "linkedin": null,
+    "github": null
+  },
+  "traits": [
+    "Strong memory",
+    "Quick learner",
+    "Strong-willed",
+    "MBTI: INTJ"
+  ],
+  "highlights": [
+    {
+      "num": "Second Prize",
+      "label": "Shanxi Region",
+      "sub": "19th Advanced Robot & Simulation · Underwater Robot Fish · Individual Obstacle Race"
+    },
+    {
+      "num": "11",
+      "label": "AI Learning Certificates",
+      "sub": "AI Trainer ×2 · Apsara Clouder ×5 · AI Academy ×4; images below"
+    },
+    {
+      "num": "Jun–Aug",
+      "label": "Focused Learning in 2026",
+      "sub": "Self-reported; some certificates obtained in September"
+    },
+    {
+      "num": "AI × Econ",
+      "label": "Career Interest",
+      "sub": "Interested in careers combining economics and AI"
+    }
+  ],
+  "experienceTabs": [
+    {
+      "id": "projects",
+      "label": "Competition & Learning",
+      "items": [
+        {
+          "title": "19th Advanced Robot and Simulation Technology Competition",
+          "role": "Participant · Shanxi University of Finance and Economics",
+          "period": "10 Nov 2026 · Certificate date",
+          "tech": [
+            "Underwater Robot Fish Simulation",
+            "Individual Obstacle Race",
+            "Second Prize · Shanxi Region"
+          ],
+          "bullets": [
+            "Applied AI skills learned through study to this competition (self-reported).",
+            "Participated in the <b>Underwater Robot Fish Simulation Group (Individual Obstacle Race)</b>, representing Shanxi University of Finance and Economics.",
+            "Won <b>Second Prize in the Shanxi regional round</b> under the guidance of Xiao Ning."
+          ],
+          "result": "Second Prize · Shanxi Region"
+        },
+        {
+          "title": "Alibaba Cloud Apsara Clouder Learning & Certification",
+          "role": "Course Learning & Certification",
+          "period": "2026 · Focused study Jun–Aug; some certificates obtained in September",
+          "tech": [
+            "Course Learning",
+            "Certificate Images"
+          ],
+          "bullets": [
+            "Five Alibaba Cloud Apsara Clouder certificate images are displayed in the portfolio.",
+            "These technologies remain areas of study; course certification is not presented as evidence of independent project experience."
+          ],
+          "result": "Earned 5 Alibaba Cloud Apsara Clouder certifications"
+        },
+        {
+          "title": "AI Trainer Courses & Certification",
+          "role": "Course Learning & Certification",
+          "period": "2026 · Focused study Jun–Aug; some certificates obtained in September",
+          "tech": [
+            "Course Learning",
+            "Certificate Images"
+          ],
+          "bullets": [
+            "Junior and Advanced AI Trainer certificate images state completion of the respective training courses and certification requirements.",
+            "These technologies remain areas of study; course certification is not presented as evidence of independent project experience."
+          ],
+          "result": "Earned 2 Alibaba DAMO Academy AI Trainer certificates"
+        },
+        {
+          "title": "iFLYTEK AI Academy Learning & Certification",
+          "role": "Course Learning & Certification",
+          "period": "2026 · Focused study Jun–Aug; some certificates obtained in September",
+          "tech": [
+            "Course Learning",
+            "Certificate Images"
+          ],
+          "bullets": [
+            "Four iFLYTEK AI Academy certificate images cover Prompt, Fine-tuning, Agents and RAG.",
+            "These technologies remain areas of study; course certification is not presented as evidence of independent project experience."
+          ],
+          "result": "Earned 4 iFLYTEK AI University certificates"
+        }
+      ]
+    },
+    {
+      "id": "games",
+      "label": "AI Game Projects",
+      "items": [
+        {
+          "title": "AI-Assisted Mini Game: Plane Battle",
+          "role": "AI-assisted Creation · Trial and Feedback",
+          "period": "Aug 2026 — Sep 2026",
+          "tech": [
+            "WorkBuddy",
+            "Trae",
+            "Codex",
+            "Vibe Coding"
+          ],
+          "bullets": [
+            "Used AI agents including WorkBuddy, Trae and Codex to create small games (self-reported).",
+            "Tried the generated results, reported issues and requested changes, then asked the AI to iterate."
+          ],
+          "result": "Project included; use the link below to try it",
+          "img": "game-plane.jpg",
+          "mediaClass": "game-shot",
+          "game": {
+            "href": "飞机大战claude code/index.html",
+            "label": "Play · Plane Battle"
+          }
+        },
+        {
+          "title": "AI-Assisted Mini Game: Tank Battle",
+          "role": "AI-assisted Creation · Trial and Feedback",
+          "period": "Aug 2026 — Sep 2026",
+          "tech": [
+            "WorkBuddy",
+            "Trae",
+            "Codex",
+            "Vibe Coding"
+          ],
+          "bullets": [
+            "Used AI agents including WorkBuddy, Trae and Codex to create small games (self-reported).",
+            "Tried the generated results, reported issues and requested changes, then asked the AI to iterate."
+          ],
+          "result": "Project included; use the link below to try it",
+          "img": "game-tank.jpg",
+          "mediaClass": "game-shot",
+          "game": {
+            "href": "坦克大战/index.html",
+            "label": "Play · Tank Battle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "campus",
+      "label": "Campus & Extracurricular",
+      "items": [
+        {
+          "title": "High School Education",
+          "role": "High school · Shangyou Middle School, Jiangxi",
+          "period": "2023 — 2026",
+          "tech": [
+            "Physics",
+            "Chemistry",
+            "Biology"
+          ],
+          "bullets": [
+            "Attended Shangyou Middle School in Jiangxi; selected Physics, Chemistry and Biology (self-reported)."
+          ],
+          "result": null
+        },
+        {
+          "title": "Calligraphy & Traditional Culture",
+          "role": "Long-term interest",
+          "period": "From Grade 3 · Five Years of Study",
+          "tech": [
+            "Calligraphy",
+            "Traditional Culture",
+            "Model Copying",
+            "Couplet Writing"
+          ],
+          "bullets": [
+            "Studied calligraphy for five years from Grade 3, practicing regular and running scripts with pens and brushes (self-reported).",
+            "Can practice from calligraphy models and write Spring Festival couplets."
+          ],
+          "result": null
+        },
+        {
+          "title": "Stage & Performance Practice",
+          "role": "High school · Drama / Dubbing / Sketch",
+          "period": "Grade 10 — Grade 12",
+          "tech": [
+            "Drama",
+            "English Dubbing",
+            "Sketch Comedy"
+          ],
+          "bullets": [
+            "Performed in Thunderstorm in a Grade 10 Chinese class (self-reported).",
+            "Took part in English dubbing in Grade 11 and a New Year sketch in Grade 12."
+          ],
+          "result": null
+        }
+      ]
+    },
+    {
+      "id": "volunteer",
+      "label": "Volunteer Service",
+      "items": [
+        {
+          "img": "a1.jpg",
+          "title": "Rowing Event Boat-holding Volunteer",
+          "role": "Boat-Support Volunteer",
+          "period": "2026 · Jiangxi Provincial Youth Rowing Championship",
+          "tech": [
+            "Boat Holding",
+            "Event Volunteering"
+          ],
+          "bullets": [
+            "Volunteered at the 2026 Jiangxi Provincial Youth Rowing Championship, holding boats (self-reported)."
+          ],
+          "result": null
+        },
+        {
+          "img": "worek_5.jpg",
+          "title": "Volunteer Service Certificate",
+          "role": "Volunteer Service Proof",
+          "period": "2026 · Jiangxi Provincial Youth Rowing Championship",
+          "tech": [
+            "Volunteer Certificate"
+          ],
+          "bullets": [
+            "The supplied volunteer certificate records service at the 2026 Jiangxi Provincial Youth Rowing Championship."
+          ],
+          "result": null
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "categories": [
+      {
+        "title": "Current Skills · Self-reported",
+        "chips": [
+          "AI-assisted Coding",
+          "Vibe Coding",
+          "PPT Creation",
+          "Website Development",
+          "Small Game Creation"
+        ]
+      },
+      {
+        "title": "AI Tools Used",
+        "chips": [
+          "WorkBuddy",
+          "Trae",
+          "Codex"
+        ]
+      },
+      {
+        "title": "Learning · Not Yet Applied in Projects",
+        "chips": [
+          "Python",
+          "Pandas",
+          "NumPy",
+          "Matplotlib",
+          "Econometric Modeling",
+          "RAG",
+          "Machine Learning",
+          "Model Fine-tuning"
+        ]
+      },
+      {
+        "title": "Working Process",
+        "chips": [
+          "Generate",
+          "Try Results",
+          "Provide Feedback",
+          "Iterate with AI"
+        ]
+      }
+    ]
+  },
+  "education": {
+    "school": "Shanxi University of Finance and Economics · School of Economics",
+    "major": "Economics · Undergraduate",
+    "period": "Sep 2026 — Expected Jun 2030",
+    "location": "Taiyuan, Shanxi",
+    "bullets": [
+      "Economics undergraduate at the School of Economics, Shanxi University of Finance and Economics (self-reported).",
+      "Career interest: exploring opportunities combining economics and AI.",
+      "Graduated from Shangyou Middle School in Jiangxi; selected Physics, Chemistry and Biology."
+    ]
+  },
+  "certificates": [
+    {
+      "icon": "🏅",
+      "title": "19th Advanced Robot and Simulation Technology Competition · Second Prize · Shanxi Region",
+      "sub": "Underwater Robot Fish Simulation · Individual Obstacle Race · 10 Nov 2026"
+    },
+    {
+      "icon": "🏅",
+      "title": "AI Trainer Certificates",
+      "sub": "Alibaba DAMO Academy · 2"
+    },
+    {
+      "icon": "🏅",
+      "title": "Alibaba Cloud Apsara Clouder Certifications",
+      "sub": "Alibaba Cloud · 5"
+    },
+    {
+      "icon": "🏅",
+      "title": "iFLYTEK AI University Certificates",
+      "sub": "iFLYTEK · 4"
+    }
+  ],
+  "works": [
+    {
+      "layout": "grid",
+      "featured": true,
+      "label": "Competition · Second Prize · Shanxi Region",
+      "items": [
+        {
+          "img": "第十九届先进机器人及仿真技术大赛获奖证书.jpg",
+          "title": "第十九届先进机器人及仿真技术大赛获奖证书",
+          "sub": "Underwater Robot Fish Simulation (Individual Obstacle Race) | Fengling Zeng · Shanxi University of Finance and Economics | Second Prize · Shanxi Region · 10 Nov 2026"
+        }
+      ]
+    },
+    {
+      "layout": "grid",
+      "label": "AI Trainer Certificates",
+      "items": [
+        {
+          "img": "worek_1.jpg",
+          "title": "Junior AI Trainer Certificate",
+          "sub": "Alibaba DAMO Academy · Owner-supplied image"
+        },
+        {
+          "img": "worek_2.jpg",
+          "title": "Senior AI Trainer Certificate",
+          "sub": "Alibaba DAMO Academy · Owner-supplied image"
+        }
+      ]
+    },
+    {
+      "label": "Alibaba Cloud Apsara Clouder Certifications",
+      "items": [
+        {
+          "img": "worek_3.jpg",
+          "title": "AI Coding with Tongyi Lingma",
+          "sub": "Alibaba Cloud · Owner-supplied image"
+        },
+        {
+          "img": "worek_4.jpg",
+          "title": "RAG Application Development and Optimization",
+          "sub": "Alibaba Cloud · Owner-supplied image"
+        },
+        {
+          "img": "worek_6.jpg",
+          "title": "Agent Applications with Bailian",
+          "sub": "Alibaba Cloud · Owner-supplied image"
+        },
+        {
+          "img": "worek_7.jpg",
+          "title": "Content Creation with Large Language Models",
+          "sub": "Alibaba Cloud · Owner-supplied image"
+        },
+        {
+          "img": "worek_8.jpg",
+          "title": "AIGC Design Basics with PAI ArtLab",
+          "sub": "Alibaba Cloud · Owner-supplied image"
+        }
+      ]
+    },
+    {
+      "label": "iFLYTEK AI University Certificates",
+      "items": [
+        {
+          "img": "worek_9.jpg",
+          "title": "Prompt Engineer Certification",
+          "sub": "iFLYTEK · Owner-supplied image"
+        },
+        {
+          "img": "worek_10.jpg",
+          "title": "Fine-tuning Engineer Certification",
+          "sub": "iFLYTEK · Owner-supplied image"
+        },
+        {
+          "img": "worek_11.jpg",
+          "title": "Agent Engineer Certification",
+          "sub": "iFLYTEK · Owner-supplied image"
+        },
+        {
+          "img": "worek_12.jpg",
+          "title": "RAG Engineer Certification",
+          "sub": "iFLYTEK · Owner-supplied image"
+        }
+      ]
+    }
+  ],
+  "hobbies": [
+    {
+      "icon": "🎵",
+      "title": "Music",
+      "sub": "Guofeng · Soulful · Healing · Melancholy",
+      "desc": "Fond of guofeng (Chinese-style), soulful, healing and melancholy music, often listening to Jay Chou and JJ Lin.",
+      "tags": [
+        "Guofeng",
+        "Soulful",
+        "Healing",
+        "Melancholy"
+      ],
+      "songs": [
+        {
+          "singer": "Jay Chou",
+          "tracks": "Blue and White Porcelain, Common Jasmine Orange, Sunny Day, Rice Field, Orchid Pavilion"
+        },
+        {
+          "singer": "JJ Lin",
+          "tracks": "River South, Cao Cao, Practice Love, A Thousand Years Later, Twilight"
+        }
+      ]
+    },
+    {
+      "icon": "✍️",
+      "title": "Calligraphy",
+      "sub": "Started in Grade 3 · 5 Years of Practice",
+      "desc": "Studied calligraphy for five years from Grade 3, practicing regular and running scripts with pens and brushes; can practice from models and write Spring Festival couplets (self-reported).",
+      "tags": [
+        "Hard-pen Regular",
+        "Hard-pen Running",
+        "Brush Regular",
+        "Brush Running",
+        "Independent Copying",
+        "Couplet Writing"
+      ]
+    },
+    {
+      "icon": "🎭",
+      "title": "Art",
+      "sub": "Drama · English Dubbing · Sketch Comedy",
+      "desc": "Took part in Thunderstorm, English dubbing and a New Year sketch during high school (self-reported).",
+      "tags": [
+        "Thunderstorm",
+        "English Dubbing",
+        "Sketch Performance"
+      ]
+    }
+  ]
+};
+
+/* ============ 多语言（中文 / English） ============ */
+const LANG_KEY = "lang";
+let LANG = localStorage.getItem(LANG_KEY) || "zh";
+const RESUME = { zh: resume, en: resumeEn };
+const R = () => RESUME[LANG] || resume;
+
+const I18N = {
+  "zh": {
+    "navHighlights": "亮点",
+    "navExperience": "经历",
+    "navSkills": "技能",
+    "navEducation": "教育",
+    "navCertificates": "证书",
+    "navWorks": "作品",
+    "navHobbies": "兴趣",
+    "brandName": "曾烽玲",
+    "langAria": "切换语言",
+    "paletteAria": "调色盘",
+    "paletteClose": "关闭调色盘",
+    "navMenu": "导航菜单",
+    "paletteName": "大名颜色",
+    "paletteTitle": "标题颜色",
+    "paletteCustom": "自定义",
+    "paletteCustomName": "大名自定义颜色",
+    "paletteCustomTitle": "标题自定义颜色",
+    "printAria": "打印 / 导出 PDF",
+    "pillStatus": "本科在读 · 探索职业方向",
+    "sigAria": "曾烽玲 艺术签名",
+    "sealTitle": "数字印章",
+    "nameTitle": "在读大学生 正在寻找机遇的身影",
+    "avatarAlt": "曾烽玲 3D 个人IP形象",
+    "pcName": "曾烽玲",
+    "pcRole": "经济学本科生 · AI 应用实践",
+    "pcStatus": "探索经济学 × AI",
+    "pcContact": "联系我",
+    "pcContactAria": "联系曾烽玲",
+    "hometown": "<b>我的家乡</b>：江西赣州",
+    "desc": "经济学本科在读，希望探索经济学与 AI 相结合的职业方向。目前使用 AI agent 进行编程、网站开发和小游戏制作，也会制作 PPT。通过试用生成结果、反馈问题与需求，让 AI 持续迭代作品。在第十九届先进机器人及仿真技术大赛水中机器鱼仿真组障碍竞速个人赛中，获得山西赛区二等奖。",
+    "badgeCerts": "11 项 AI 证书展示",
+    "badgeData": "AI 编程",
+    "badgePrompt": "Vibe Coding",
+    "badgeLLM": "网站与小游戏",
+    "badgeEcon": "经济学",
+    "copyEmail": "复制邮箱",
+    "printCta": "导出 PDF",
+    "footer1": "曾烽玲 · 用 <span class=\"heart\">♥</span> 打造 · 更新于 2026 年 11 月",
+    "footer2": "山西财经大学 · 经济学院 · 经济学本科在读",
+    "toTopAria": "返回顶部",
+    "lightboxAria": "图片预览",
+    "lightboxClose": "关闭预览",
+    "enterName": "曾烽玲",
+    "enterTag": "经济学本科在读 · AI 应用探索",
+    "enterBtn": "进入网站",
+    "secHighlights": "亮点成果",
+    "secExperience": "经历与项目",
+    "secSkills": "技能与学习方向",
+    "secEducation": "教育背景",
+    "secCertificates": "获奖与证书",
+    "secWorks": "作品集 · 竞赛与证书",
+    "secHobbies": "兴趣爱好",
+    "tabsAria": "经历分类",
+    "traitsLabel": "自我评价",
+    "toastCopied": "已复制邮箱：",
+    "swatchAria": "选择颜色 ",
+    "docTitle": "曾烽玲 · 个人简历",
+    "docDesc": "曾烽玲 · 经济学本科在读 · AI 编程、网站与小游戏制作 · 探索经济学与 AI 相结合的职业方向",
+    "ipAria": "3D IP 形象展示",
+    "ipSectionTitle": "我的AI形象",
+    "ipGiant": "3D AI",
+    "ipMore": "进入简历",
+    "ipPrevAria": "上一个 IP 形象",
+    "ipNextAria": "下一个 IP 形象",
+    "sourceNote": "内容依据：个人经历、技能与职业意愿由本人确认；获奖及证书信息依据本人提供的图片，未作公开渠道独立核验。",
+    "contactHeading": "联系方式",
+    "wechatLabel": "微信号",
+    "qqLabel": "QQ 号",
+    "phoneLabel": "手机号",
+    "wechatHint": "使用微信扫描二维码添加好友，点击图片可放大。",
+    "wechatQrLabel": "放大微信二维码",
+    "wechatQrAlt": "微信 wxid-2008008 的好友二维码"
+  },
+  "en": {
+    "navHighlights": "Highlights",
+    "navExperience": "Experience",
+    "navSkills": "Skills",
+    "navEducation": "Education",
+    "navCertificates": "Certificates",
+    "navWorks": "Portfolio",
+    "navHobbies": "Interests",
+    "brandName": "Fengling Zeng",
+    "langAria": "Switch language",
+    "paletteAria": "Palette",
+    "paletteClose": "Close palette",
+    "navMenu": "Navigation menu",
+    "paletteName": "Name color",
+    "paletteTitle": "Title color",
+    "paletteCustom": "Custom",
+    "paletteCustomName": "Custom name color",
+    "paletteCustomTitle": "Custom title color",
+    "printAria": "Print / Export PDF",
+    "pillStatus": "Undergraduate · Exploring Career Paths",
+    "sigAria": "Fengling Zeng signature",
+    "sealTitle": "Digital seal",
+    "nameTitle": "Undergraduate · A seeker of opportunities",
+    "avatarAlt": "Fengling Zeng 3D avatar",
+    "pcName": "Fengling Zeng",
+    "pcRole": "Economics Undergraduate · AI Applications",
+    "pcStatus": "Exploring Economics × AI",
+    "pcContact": "Contact",
+    "pcContactAria": "Contact Fengling Zeng",
+    "hometown": "<b>My Hometown</b>: Ganzhou, Jiangxi",
+    "desc": "Economics undergraduate interested in careers combining economics and AI. I use AI agents for coding, websites and small games, and create PPT presentations. My process involves trying generated results, reporting issues and requesting AI-led revisions. I won second prize in the Shanxi regional round of the 19th Advanced Robot and Simulation Technology Competition in the individual underwater robotic fish simulation obstacle race.",
+    "badgeCerts": "11 AI Certificates",
+    "badgeData": "AI-assisted Coding",
+    "badgePrompt": "Vibe Coding",
+    "badgeLLM": "Websites & Small Games",
+    "badgeEcon": "Economics",
+    "copyEmail": "Copy Email",
+    "printCta": "Export PDF",
+    "footer1": "Fengling Zeng · Made with <span class=\"heart\">♥</span> · Updated November 2026",
+    "footer2": "Shanxi University of Finance and Economics · School of Economics · Economics undergraduate",
+    "toTopAria": "Back to top",
+    "lightboxAria": "Image preview",
+    "lightboxClose": "Close preview",
+    "enterName": "Fengling Zeng",
+    "enterTag": "Economics Undergraduate · Exploring AI Applications",
+    "enterBtn": "Enter Site",
+    "secHighlights": "Key Results",
+    "secExperience": "Experience & Projects",
+    "secSkills": "Skills & Learning",
+    "secEducation": "Education",
+    "secCertificates": "Awards & Certificates",
+    "secWorks": "Portfolio · Competitions & Certificates",
+    "secHobbies": "Hobbies & Interests",
+    "tabsAria": "Experience categories",
+    "traitsLabel": "Self-description",
+    "toastCopied": "Email copied: ",
+    "swatchAria": "Pick color ",
+    "docTitle": "Fengling Zeng · Resume",
+    "docDesc": "Fengling Zeng · Economics Undergraduate · AI-assisted Coding, Websites and Games · Exploring Economics × AI Careers",
+    "ipAria": "3D IP Showcase",
+    "ipSectionTitle": "My AI Avatar",
+    "ipGiant": "3D AI",
+    "ipMore": "Open Resume",
+    "ipPrevAria": "Previous IP",
+    "ipNextAria": "Next IP",
+    "sourceNote": "Content basis: experience, skills and career interests are owner-confirmed. Award and certificate details are based on owner-supplied images, without independent verification through public sources.",
+    "contactHeading": "Contact Details",
+    "wechatLabel": "WeChat ID",
+    "qqLabel": "QQ ID",
+    "phoneLabel": "Phone",
+    "wechatHint": "Scan with WeChat to add me. Click the image to enlarge.",
+    "wechatQrLabel": "Enlarge WeChat QR code",
+    "wechatQrAlt": "WeChat contact QR code for wxid-2008008"
+  }
+};
+
+function t(key) {
+  const en = I18N.en[key], zh = I18N.zh[key];
+  if (LANG === "en" && en != null) return en;
+  return zh != null ? zh : key;
+}
+
+/* ============ 工具函数 ============ */
+const $ = (sel, root = document) => root.querySelector(sel);
+const el = (tag, props = {}, children = []) => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") node.className = v;
+    else if (k === "html") node.innerHTML = v;
+    else if (k === "text") node.textContent = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== null && v !== undefined) node.setAttribute(k, v);
+  }
+  for (const c of [].concat(children)) {
+    if (c == null || c === false) continue;
+    node.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+  }
+  return node;
+};
+
+/* ============ 渲染主体 ============ */
+function render() {
+  const app = $("#app");
+  app.innerHTML = "";
+
+  app.appendChild(el("section", { id: "highlights" }, [
+    el("div", { class: "sec-head reveal", "data-blur": "" }, [
+      el("div", { class: "kicker", text: "Highlights" }),
+      el("h2", { text: t("secHighlights") }),
+      el("div", { class: "rule" })
+    ]),
+    el("div", { class: "stats" }, R().highlights.map((h, i) =>
+      el("div", { class: "stat-card reveal", "data-blur": "", style: `transition-delay:${i * 60}ms` }, [
+        el("div", { class: "num", text: h.num }),
+        el("div", { class: "label", text: h.label }),
+        el("div", { class: "sub", text: h.sub })
+      ])
+    ))
+  ]));
+
+  const expSection = el("section", { id: "experience" }, [
+    el("div", { class: "sec-head reveal", "data-blur": "" }, [
+      el("div", { class: "kicker", text: "Experience" }),
+      el("h2", { text: t("secExperience") }),
+      el("div", { class: "rule" })
+    ])
+  ]);
+  const tabBar = el("div", { class: "tab-bar reveal", role: "tablist", "aria-label": t("tabsAria") });
+  R().experienceTabs.forEach((tab, idx) => {
+    tabBar.appendChild(el("button", {
+      class: "tab-btn", role: "tab", type: "button",
+      id: `tab-${tab.id}`, "aria-controls": `panel-${tab.id}`,
+      "aria-selected": idx === 0 ? "true" : "false", tabindex: idx === 0 ? "0" : "-1",
+      text: tab.label
+    }));
+  });
+  expSection.appendChild(tabBar);
+  R().experienceTabs.forEach((tab, idx) => {
+    const panel = el("div", {
+      class: "tab-panel", role: "tabpanel", id: `panel-${tab.id}`,
+      "aria-labelledby": `tab-${tab.id}`, "aria-hidden": idx === 0 ? "false" : "true", tabindex: "0"
+    });
+    panel.appendChild(el("div", { class: "cards" }, tab.items.map(item => {
+      const body = [];
+      if (item.img) {
+        const media = el("div", { class: "card-media" + (item.mediaClass ? " " + item.mediaClass : ""), role: "button", tabindex: "0", "aria-label": item.title }, [
+          el("img", { src: item.img, alt: item.title, loading: "lazy", decoding: "async" })
+        ]);
+        media.addEventListener("click", () => openLightbox(item.img, item.title));
+        media.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(item.img, item.title); }
+        });
+        body.push(media);
+      }
+      body.push(
+        el("div", { class: "card-top" }, [
+          el("div", {}, [el("h3", { text: item.title }), el("div", { class: "role", text: item.role })]),
+          el("div", { class: "meta", text: item.period })
+        ]),
+        el("div", { class: "tech" }, item.tech.map(t => el("span", { text: t }))),
+        el("ul", {}, item.bullets.map(b => el("li", { html: b }))),
+        item.game ? el("div", { class: "game-launch-wrap" }, [
+          el("a", { class: "game-launch", href: item.game.href, target: "_blank", rel: "noopener" }, [
+            el("span", { class: "game-launch-icon", "aria-hidden": "true", text: "🎮" }),
+            el("span", { text: item.game.label })
+          ])
+        ]) : null
+      );
+      const card = el("div", { class: "card" }, body);
+      if (item.result) card.appendChild(el("div", { class: "tag-result", text: "🏆 " + item.result }));
+      return card;
+    })));
+    expSection.appendChild(panel);
+  });
+  app.appendChild(expSection);
+
+  app.appendChild(el("section", { id: "skills" }, [
+    el("div", { class: "sec-head reveal", "data-blur": "" }, [
+      el("div", { class: "kicker", text: "Skills" }),
+      el("h2", { text: t("secSkills") }),
+      el("div", { class: "rule" })
+    ]),
+    el("div", { class: "skills-grid reveal" }, R().skills.categories.map(c => el("div", { class: "skill-cat" }, [
+      el("h3", { text: c.title }),
+      el("div", { class: "chip-wrap" }, c.chips.map(ch => el("span", { class: "chip", text: ch })))
+    ])))
+  ]));
+
+  const edu = R().education;
+  app.appendChild(el("section", { id: "education" }, [
+    el("div", { class: "sec-head reveal", "data-blur": "" }, [
+      el("div", { class: "kicker", text: "Education" }),
+      el("h2", { text: t("secEducation") }),
+      el("div", { class: "rule" })
+    ]),
+    el("div", { class: "edu-card reveal" }, [
+      el("div", { class: "school", text: edu.school }),
+      el("div", { class: "major", text: edu.major }),
+      el("div", { class: "period", text: `${edu.period} · ${edu.location}` }),
+      el("ul", {}, edu.bullets.map(b => el("li", { text: b })))
+    ])
+  ]));
+
+  app.appendChild(el("section", { id: "certificates" }, [
+    el("div", { class: "sec-head reveal", "data-blur": "" }, [
+      el("div", { class: "kicker", text: "Certificates" }),
+      el("h2", { text: t("secCertificates") }),
+      el("div", { class: "rule" })
+    ]),
+    el("div", { class: "cert-grid" }, R().certificates.map((c, i) =>
+      el("div", { class: "cert-card reveal", style: `transition-delay:${i * 80}ms` }, [
+        el("div", { class: "cert-icon", text: c.icon }),
+        el("div", {}, [el("h3", { text: c.title }), el("p", { text: c.sub })])
+      ])
+    ))
+  ]));
+
+  app.appendChild(el("section", { id: "works" }, [
+    el("div", { class: "sec-head reveal", "data-blur": "" }, [
+      el("div", { class: "kicker", text: "Portfolio" }),
+      el("h2", { text: t("secWorks") }),
+      el("div", { class: "rule" })
+    ]),
+    el("div", { class: "works-groups reveal" }, R().works.map(group => {
+      const groupKids = [];
+      if (group.label) groupKids.push(el("div", { class: "works-group-title", text: group.label }));
+      if (group.layout === "grid") {
+        groupKids.push(el("div", { class: "works-grid", role: "list", "aria-label": group.label || t("secWorks") }, group.items.map((w, i) => {
+          const item = el("div", { class: "wg-item", role: "listitem", tabindex: "0", "aria-label": w.title }, [
+            el("div", { class: "wg-media" }, [
+              el("img", { src: w.img, alt: w.title, loading: "lazy", decoding: "async" })
+            ]),
+            el("div", { class: "wg-caption" }, [
+              el("div", {}, [el("h3", { text: w.title }), el("p", { text: w.sub })])
+            ]),
+            el("div", { class: "wg-zoom", "aria-hidden": "true", text: "🔍" })
+          ]);
+          item.addEventListener("click", () => openLightbox(w.img, w.title));
+          item.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(w.img, w.title); }
+          });
+          return item;
+        })));
+      } else {
+        groupKids.push(el("div", { class: "accordion-gallery", role: "list", "aria-label": group.label || t("secWorks") }, group.items.map((w, i) => {
+          const item = el("div", { class: "ag-item", role: "listitem", tabindex: "0", "aria-label": w.title }, [
+            el("div", { class: "ag-media" }, [
+              el("img", { src: w.img, alt: w.title, loading: "lazy", decoding: "async" })
+            ]),
+            el("div", { class: "ag-scrim", "aria-hidden": "true" }),
+            el("div", { class: "ag-label", "aria-hidden": "true" }, [
+              el("div", { class: "ag-bar" }),
+              el("div", { class: "ag-text" }, [el("h3", { text: w.title }), el("p", { text: w.sub })])
+            ]),
+            el("div", { class: "ag-zoom", "aria-hidden": "true", text: "🔍" })
+          ]);
+          item.addEventListener("click", () => openLightbox(w.img, w.title));
+          item.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(w.img, w.title); }
+          });
+          return item;
+        })));
+      }
+      return el("div", { class: group.featured ? "works-group works-featured" : "works-group" }, groupKids);
+    }))
+  ]));
+
+  app.appendChild(el("section", { id: "hobbies" }, [
+    el("div", { class: "sec-head reveal", "data-blur": "" }, [
+      el("div", { class: "kicker", text: "Interests" }),
+      el("h2", { text: t("secHobbies") }),
+      el("div", { class: "rule" })
+    ]),
+    el("div", { class: "hobbies-grid" }, R().hobbies.map((h, i) => {
+      const kids = [
+        el("div", { class: "hobby-icon", text: h.icon }),
+        el("h3", { class: "hobby-title", text: h.title }),
+        el("div", { class: "hobby-sub", text: h.sub }),
+        el("div", { class: "hobby-desc", text: h.desc }),
+        el("div", { class: "hobby-tags" }, h.tags.map(t => el("span", { class: "chip", text: t })))
+      ];
+      if (h.songs) {
+        kids.push(el("div", { class: "hobby-songs" }, h.songs.map(s => el("div", { class: "hobby-song" }, [
+          el("span", { class: "song-singer", text: s.singer + "：" }),
+          el("span", { class: "song-tracks", text: s.tracks })
+        ]))));
+      }
+      return el("div", { class: "hobby-card reveal", style: `transition-delay:${i * 70}ms` }, kids);
+    }))
+  ]));
+}
+
+/* ============ 个人特质徽章 ============ */
+function renderTraits() {
+  $("#traits").innerHTML = "<b>" + t("traitsLabel") + "</b> · " + R().traits.map(function(x){ return (x === "勇于尝试新领域" || x === "Willing to try new fields") ? "<b>" + x + "</b>" : x; }).join(" · ");
+}
+
+/* ============ 打字机效果 ============ */
+let twTimer = null;
+function typeWriter(el, text, speed = 46) {
+  if (twTimer) clearTimeout(twTimer);
+  let i = 0;
+  (function step() {
+    if (i <= text.length) {
+      el.textContent = text.slice(0, i);
+      i++;
+      twTimer = setTimeout(step, speed);
+    }
+  })();
+}
+
+/* ============ 星系背景（React Bits Galaxy WebGL 移植） ============ */
+function initGalaxy() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // 桌面端用真实 WebGL 星系着色器；移动端 / 无 WebGL 降级为 2D 轻量版
+  if (window.innerWidth >= 640 && initGalaxyWebGL()) return;
+  initGalaxy2D();
+}
+
+function initGalaxyWebGL() {
+  const canvas = $("#fx");
+  if (!canvas) return false;
+  const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: false, antialias: false });
+  if (!gl) return false;
+
+  // 可调参数（与 React Bits <Galaxy /> 对齐）
+  const cfg = {
+    focal: [0.5, 0.5],
+    rotation: [1.0, 0.0],
+    starSpeed: 0.5,
+    density: 1.5,          // 星点密度
+    hueShift: 210,         // 色相偏移（偏白光的冷色调）
+    speed: 1.0,
+    glowIntensity: 0.45,   // 光晕强度
+    saturation: 0.1,       // 饱和度（极低，近白光）
+    spiralArms: 3,         // 旋臂数量
+    spiralTwist: 5.0,      // 旋臂缠绕程度
+    mouseRepulsion: false, // 鼠标排斥（已禁用：星点不再为光标让路）
+    repulsionStrength: 2,
+    twinkleIntensity: 0.3, // 闪烁强度
+    rotationSpeed: 0.1,    // 自动旋转速度
+    autoCenterRepulsion: 0,
+    transparent: true
+  };
+
+  const VERT = `
+attribute vec2 position;
+varying vec2 vUv;
+void main() {
+  vUv = position * 0.5 + 0.5;
+  gl_Position = vec4(position, 0.0, 1.0);
+}`;
+
+  const FRAG = `
+precision highp float;
+
+uniform float uTime;
+uniform vec3 uResolution;
+uniform vec2 uFocal;
+uniform vec2 uRotation;
+uniform float uStarSpeed;
+uniform float uDensity;
+uniform float uHueShift;
+uniform float uSpeed;
+uniform vec2 uMouse;
+uniform float uGlowIntensity;
+uniform float uSaturation;
+uniform float uSpiralArms;
+uniform float uSpiralTwist;
+uniform bool uMouseRepulsion;
+uniform float uTwinkleIntensity;
+uniform float uRotationSpeed;
+uniform float uRepulsionStrength;
+uniform float uMouseActiveFactor;
+uniform float uAutoCenterRepulsion;
+uniform bool uTransparent;
+
+varying vec2 vUv;
+
+#define NUM_LAYER 4.0
+#define STAR_COLOR_CUTOFF 0.2
+#define MAT45 mat2(0.7071, -0.7071, 0.7071, 0.7071)
+#define PERIOD 3.0
+
+float Hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+float tri(float x) {
+  return abs(fract(x) * 2.0 - 1.0);
+}
+
+float tris(float x) {
+  float t = fract(x);
+  return 1.0 - smoothstep(0.0, 1.0, abs(2.0 * t - 1.0));
+}
+
+float trisn(float x) {
+  float t = fract(x);
+  return 2.0 * (1.0 - smoothstep(0.0, 1.0, abs(2.0 * t - 1.0))) - 1.0;
+}
+
+vec3 hsv2rgb(vec3 c) {
+  vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
+  vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
+  return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
+}
+
+float Star(vec2 uv, float flare) {
+  float d = length(uv);
+  float m = (0.05 * uGlowIntensity) / d;
+  float rays = smoothstep(0.0, 1.0, 1.0 - abs(uv.x * uv.y * 1000.0));
+  m += rays * flare * uGlowIntensity;
+  uv *= MAT45;
+  rays = smoothstep(0.0, 1.0, 1.0 - abs(uv.x * uv.y * 1000.0));
+  m += rays * 0.3 * flare * uGlowIntensity;
+  m *= smoothstep(1.0, 0.2, d);
+  return m;
+}
+
+vec3 StarLayer(vec2 uv) {
+  vec3 col = vec3(0.0);
+
+  vec2 gv = fract(uv) - 0.5;
+  vec2 id = floor(uv);
+
+  for (int y = -1; y <= 1; y++) {
+    for (int x = -1; x <= 1; x++) {
+      vec2 offset = vec2(float(x), float(y));
+      vec2 si = id + vec2(float(x), float(y));
+      float seed = Hash21(si);
+      float size = fract(seed * 345.32);
+      float glossLocal = tri(uStarSpeed / (PERIOD * seed + 1.0));
+      float flareSize = smoothstep(0.9, 1.0, size) * glossLocal;
+
+      float red = smoothstep(STAR_COLOR_CUTOFF, 1.0, Hash21(si + 1.0)) + STAR_COLOR_CUTOFF;
+      float blu = smoothstep(STAR_COLOR_CUTOFF, 1.0, Hash21(si + 3.0)) + STAR_COLOR_CUTOFF;
+      float grn = min(red, blu) * seed;
+      vec3 base = vec3(red, grn, blu);
+
+      float hue = atan(base.g - base.r, base.b - base.r) / (2.0 * 3.14159) + 0.5;
+      hue = fract(hue + uHueShift / 360.0);
+      float sat = length(base - vec3(dot(base, vec3(0.299, 0.587, 0.114)))) * uSaturation;
+      float val = max(max(base.r, base.g), base.b);
+      base = hsv2rgb(vec3(hue, sat, val));
+
+      vec2 pad = vec2(tris(seed * 34.0 + uTime * uSpeed / 10.0), tris(seed * 38.0 + uTime * uSpeed / 30.0)) - 0.5;
+
+      float star = Star(gv - offset - pad, flareSize);
+      vec3 color = base;
+
+      float twinkle = trisn(uTime * uSpeed + seed * 6.2831) * 0.5 + 1.0;
+      twinkle = mix(1.0, twinkle, uTwinkleIntensity);
+      star *= twinkle;
+
+      col += star * size * color;
+    }
+  }
+
+  return col;
+}
+
+float spiralMask(vec2 uv, float arms, float twist) {
+  float r = length(uv);
+  float a = atan(uv.y, uv.x);
+  float phase = arms * (a + twist * log(1.0 + r));
+  float m = 0.5 + 0.5 * cos(phase);
+  float arm = smoothstep(0.0, 0.55, m);
+  float val = mix(0.2, 1.0, arm);
+  float core = smoothstep(0.0, 0.12, r);
+  return mix(1.0, val, core);
+}
+
+void main() {
+  vec2 focalPx = uFocal * uResolution.xy;
+  vec2 uv = (vUv * uResolution.xy - focalPx) / uResolution.y;
+
+  vec2 mouseNorm = uMouse - vec2(0.5);
+
+  if (uAutoCenterRepulsion > 0.0) {
+    vec2 centerUV = vec2(0.0, 0.0);
+    float centerDist = length(uv - centerUV);
+    vec2 repulsion = normalize(uv - centerUV) * (uAutoCenterRepulsion / (centerDist + 0.1));
+    uv += repulsion * 0.05;
+  } else if (uMouseRepulsion) {
+    vec2 mousePosUV = (uMouse * uResolution.xy - focalPx) / uResolution.y;
+    float mouseDist = length(uv - mousePosUV);
+    vec2 repulsion = normalize(uv - mousePosUV) * (uRepulsionStrength / (mouseDist + 0.1));
+    uv += repulsion * 0.05 * uMouseActiveFactor;
+  } else {
+    vec2 mouseOffset = mouseNorm * 0.1 * uMouseActiveFactor;
+    uv += mouseOffset;
+  }
+
+  float autoRotAngle = uTime * uRotationSpeed;
+  mat2 autoRot = mat2(cos(autoRotAngle), -sin(autoRotAngle), sin(autoRotAngle), cos(autoRotAngle));
+  uv = autoRot * uv;
+
+  uv = mat2(uRotation.x, -uRotation.y, uRotation.y, uRotation.x) * uv;
+
+  vec3 col = vec3(0.0);
+
+  for (float i = 0.0; i < 1.0; i += 1.0 / NUM_LAYER) {
+    float depth = fract(i + uStarSpeed * uSpeed);
+    float scale = mix(20.0 * uDensity, 0.5 * uDensity, depth);
+    float fade = depth * smoothstep(1.0, 0.9, depth);
+    col += StarLayer(uv * scale + i * 453.32) * fade;
+  }
+
+  col *= spiralMask(uv, uSpiralArms, uSpiralTwist);
+
+  if (uTransparent) {
+    float alpha = length(col);
+    alpha = smoothstep(0.0, 0.3, alpha);
+    alpha = min(alpha, 1.0);
+    gl_FragColor = vec4(col, alpha);
+  } else {
+    gl_FragColor = vec4(col, 1.0);
+  }
+}`;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(s)); gl.deleteShader(s); return null; }
+    return s;
+  }
+  const vs = compile(gl.VERTEX_SHADER, VERT);
+  const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return false;
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(prog)); return false; }
+  gl.useProgram(prog);
+
+  const U = {};
+  ["uTime","uResolution","uFocal","uRotation","uStarSpeed","uDensity","uHueShift","uSpeed","uMouse","uGlowIntensity","uSaturation","uSpiralArms","uSpiralTwist","uMouseRepulsion","uTwinkleIntensity","uRotationSpeed","uRepulsionStrength","uMouseActiveFactor","uAutoCenterRepulsion","uTransparent"]
+    .forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
+
+  gl.uniform2f(U.uFocal, cfg.focal[0], cfg.focal[1]);
+  gl.uniform2f(U.uRotation, cfg.rotation[0], cfg.rotation[1]);
+  gl.uniform1f(U.uDensity, cfg.density);
+  gl.uniform1f(U.uHueShift, cfg.hueShift);
+  gl.uniform1f(U.uSpeed, cfg.speed);
+  gl.uniform1f(U.uGlowIntensity, cfg.glowIntensity);
+  gl.uniform1f(U.uSaturation, cfg.saturation);
+  gl.uniform1f(U.uSpiralArms, cfg.spiralArms);
+  gl.uniform1f(U.uSpiralTwist, cfg.spiralTwist);
+  gl.uniform1i(U.uMouseRepulsion, cfg.mouseRepulsion ? 1 : 0);
+  gl.uniform1f(U.uTwinkleIntensity, cfg.twinkleIntensity);
+  gl.uniform1f(U.uRotationSpeed, cfg.rotationSpeed);
+  gl.uniform1f(U.uRepulsionStrength, cfg.repulsionStrength);
+  gl.uniform1f(U.uAutoCenterRepulsion, cfg.autoCenterRepulsion);
+  gl.uniform1i(U.uTransparent, cfg.transparent ? 1 : 0);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, "position");
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  gl.clearColor(0, 0, 0, 0);
+
+  const target = { x: 0.5, y: 0.5 };
+  const smooth = { x: 0.5, y: 0.5 };
+  let targetActive = 0, smoothActive = 0;
+
+  function resize() {
+    const wpx = Math.max(1, Math.floor(innerWidth));
+    const hpx = Math.max(1, Math.floor(innerHeight));
+    canvas.width = wpx; canvas.height = hpx;
+    canvas.style.width = innerWidth + "px";
+    canvas.style.height = innerHeight + "px";
+    gl.viewport(0, 0, wpx, hpx);
+    gl.uniform3f(U.uResolution, wpx, hpx, wpx / hpx);
+  }
+  function onMove(e) {
+    const rect = canvas.getBoundingClientRect();
+    target.x = (e.clientX - rect.left) / rect.width;
+    target.y = 1 - (e.clientY - rect.top) / rect.height;
+    targetActive = 1;
+  }
+  function onLeave() { targetActive = 0; }
+
+  let raf;
+  function update(t) {
+    raf = requestAnimationFrame(update);
+    gl.uniform1f(U.uTime, t * 0.001);
+    gl.uniform1f(U.uStarSpeed, (t * 0.001 * cfg.starSpeed) / 10.0);
+    smooth.x += (target.x - smooth.x) * 0.05;
+    smooth.y += (target.y - smooth.y) * 0.05;
+    smoothActive += (targetActive - smoothActive) * 0.05;
+    gl.uniform2f(U.uMouse, smooth.x, smooth.y);
+    gl.uniform1f(U.uMouseActiveFactor, smoothActive);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+  window.addEventListener("mousemove", onMove, { passive: true });
+  document.addEventListener("mouseleave", onLeave);
+  raf = requestAnimationFrame(update);
+  return true;
+}
+
+/* ============ 星系背景（2D 降级 / 移动端轻量） ============ */
+function initGalaxy2D() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const canvas = $("#fx");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const isMobile = window.innerWidth < 640;
+  const DPR = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+  let w, h, raf, stars = [], dust = [], nebulas = [];
+
+  // 偏白光的冷色调：极低饱和，近白光（与桌面端 WebGL saturation=0.1 一致）
+  const C = ["246,248,252", "236,240,248", "226,232,244", "216,224,240", "206,217,236", "232,238,246"];
+  const CW = [0.32, 0.24, 0.18, 0.12, 0.08, 0.06];
+  function pick() {
+    let r = Math.random(), s = 0;
+    for (let i = 0; i < C.length; i++) { s += CW[i]; if (r < s) return C[i]; }
+    return C[0];
+  }
+
+  function build() {
+    const arms = isMobile ? 2 : 3;
+    const maxR = Math.min(w, h) * (isMobile ? 0.5 : 0.52);
+    stars = Array.from({ length: isMobile ? 320 : 1400 }, () => {
+      const arm = (Math.random() * arms) | 0;
+      const t = Math.pow(Math.random(), 0.62);
+      const r = t * maxR;
+      const jitter = (Math.random() + Math.random() - 1) * (0.14 + t * 0.34);
+      const angle = (arm * Math.PI * 2 / arms) + t * 3.8 + jitter;
+      const rr = r + (Math.random() - 0.5) * r * 0.2;
+      return {
+        r: Math.max(rr, 1), angle,
+        size: (Math.random() * 1.35 + 0.4) * DPR * (isMobile ? 0.85 : 1),
+        color: pick(),
+        alpha: 0.35 + Math.random() * 0.5,
+        tw: Math.random() * Math.PI * 2,
+        twSpeed: 0.4 + Math.random() * 1.2
+      };
+    });
+    dust = Array.from({ length: isMobile ? 70 : 200 }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.34 * DPR, vy: (Math.random() - 0.5) * 0.34 * DPR,
+      size: (Math.random() * 1.2 + 0.5) * DPR,
+      color: pick(), alpha: 0.08 + Math.random() * 0.22
+    }));
+    const ncolors = ["226,232,244", "212,221,238", "218,226,242", "207,219,233"];
+    nebulas = Array.from({ length: isMobile ? 5 : 8 }, (_, i) => ({
+      x: w * (0.2 + Math.random() * 0.6),
+      y: h * (0.15 + Math.random() * 0.6),
+      r: (Math.random() * 0.24 + 0.16) * Math.min(w, h),
+      color: ncolors[i % ncolors.length],
+      alpha: 0.03 + Math.random() * 0.035
+    }));
+  }
+
+  function resize() {
+    w = canvas.width = innerWidth * DPR;
+    h = canvas.height = innerHeight * DPR;
+    canvas.style.width = innerWidth + "px";
+    canvas.style.height = innerHeight + "px";
+    build();
+  }
+
+  function draw(now) {
+    const t = now / 1000;
+    const lm = 1;
+    const cx = w * 0.5, cy = h * (isMobile ? 0.42 : 0.4);
+    const maxR = Math.min(w, h) * (isMobile ? 0.5 : 0.52);
+
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "rgb(8,5,2)";
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.globalCompositeOperation = "lighter";
+    for (const nb of nebulas) {
+      const g = ctx.createRadialGradient(nb.x, nb.y, 0, nb.x, nb.y, nb.r);
+      g.addColorStop(0, "rgba(" + nb.color + "," + (nb.alpha * lm).toFixed(4) + ")");
+      g.addColorStop(1, "rgba(" + nb.color + ",0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(nb.x, nb.y, nb.r, 0, Math.PI * 2); ctx.fill();
+    }
+    const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxR * 0.22);
+    core.addColorStop(0, "rgba(233,238,249,0.20)");
+    core.addColorStop(0.5, "rgba(221,228,243,0.07)");
+    core.addColorStop(1, "rgba(216,224,241,0)");
+    ctx.fillStyle = core;
+    ctx.beginPath(); ctx.arc(cx, cy, maxR * 0.22, 0, Math.PI * 2); ctx.fill();
+
+    const rot = t * 0.02;
+    for (const s of stars) {
+      const a = s.angle + rot;
+      const x = cx + Math.cos(a) * s.r;
+      const y = cy + Math.sin(a) * s.r * 0.62;
+      const tw = 0.6 + 0.4 * Math.sin(t * s.twSpeed + s.tw);
+      ctx.globalAlpha = Math.min(1, s.alpha * tw * lm);
+      ctx.fillStyle = "rgb(" + s.color + ")";
+      ctx.beginPath(); ctx.arc(x, y, s.size, 0, Math.PI * 2); ctx.fill();
+    }
+    for (const d of dust) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0) d.x = w; if (d.x > w) d.x = 0;
+      if (d.y < 0) d.y = h; if (d.y > h) d.y = 0;
+      ctx.globalAlpha = d.alpha * lm;
+      ctx.fillStyle = "rgb(" + d.color + ")";
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(draw);
+  }
+
+  resize();
+  raf = requestAnimationFrame(draw);
+  window.addEventListener("resize", resize);
+}
+
+/* ============ 进入网站 引导层 ============ */
+function initEnterGate() {
+  const gate = $("#enterGate");
+  const btn = $("#enterBtn");
+  if (!gate || !btn) return;
+  document.documentElement.style.overflow = "hidden";
+  btn.addEventListener("click", () => {
+    gate.classList.add("hidden");
+    document.documentElement.style.overflow = "";
+    setTimeout(() => gate.remove(), 600);
+  });
+}
+
+/* ============ 亮点数字滚动 ============ */
+function animateCountUp(el) {
+  const raw = el.textContent;
+  const m = raw.match(/^(\d+)\s*(.*)$/);
+  if (!m) return;
+  const target = parseInt(m[1], 10);
+  const suffix = m[2] ? " " + m[2] : "";
+  const dur = 620, t0 = performance.now();
+  const tick = (now) => {
+    const p = Math.min(1, (now - t0) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased) + suffix;
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+function initCountUp() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const grid = $("#highlights .stats");
+  if (!grid) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        grid.querySelectorAll(".num").forEach(animateCountUp);
+        io.disconnect();
+      }
+    });
+  }, { threshold: 0.35 });
+  io.observe(grid);
+}
+
+/* ============ Tabs 交互（ARIA + 键盘） ============ */
+function activateTab(idx) {
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+  tabs.forEach((t, i) => { t.setAttribute("aria-selected", i === idx ? "true" : "false"); t.tabIndex = i === idx ? 0 : -1; });
+  panels.forEach((p, i) => p.setAttribute("aria-hidden", i === idx ? "false" : "true"));
+}
+function setupTabs() {
+  const tablist = $('[role="tablist"]');
+  if (!tablist) return;
+  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => activateTab(i));
+    tab.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next !== null) { e.preventDefault(); tabs[next].focus(); activateTab(next); }
+    });
+  });
+}
+
+/* ============ 调色盘（大名颜色 + 标题颜色，分开设置） ============ */
+const ACCENT_PRESETS = ["#ffd60a", "#ff9d00", "#ff5a36", "#f43f5e", "#e879f9", "#a78bfa", "#60a5fa", "#38bdf8", "#2dd4bf", "#4ade80"];
+function hexToRgb(hex) {
+  let h = hex.replace("#", "");
+  if (h.length === 3) h = h.split("").map(c => c + c).join("");
+  const n = parseInt(h, 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+function rgbToHex(r, g, b) {
+  const c = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0");
+  return "#" + c(r) + c(g) + c(b);
+}
+function mixHex(a, b, t) {
+  const ca = hexToRgb(a), cb = hexToRgb(b);
+  return rgbToHex(ca.r + (cb.r - ca.r) * t, ca.g + (cb.g - ca.g) * t, ca.b + (cb.b - ca.b) * t);
+}
+function rgba(hex, a) {
+  const { r, g, b } = hexToRgb(hex);
+  return `rgba(${r},${g},${b},${a})`;
+}
+function markSwatches(sel, hex) {
+  document.querySelectorAll(sel + " .swatch").forEach(s => {
+    s.classList.toggle("active", (s.getAttribute("data-color") || "").toLowerCase() === hex.toLowerCase());
+  });
+}
+function applyNameColor(hex) {
+  const root = document.documentElement;
+  root.style.setProperty("--name1", mixHex(hex, "#ffffff", 0.55));
+  root.style.setProperty("--name2", hex);
+  root.style.setProperty("--name3", mixHex(hex, "#000000", 0.2));
+  localStorage.setItem("accent-name", hex);
+  markSwatches("#nameSwatches", hex);
+  const cc = $("#nameCustom"); if (cc) cc.value = hex;
+}
+function applyTitleColor(hex) {
+  const root = document.documentElement;
+  const light = mixHex(hex, "#ffffff", 0.5);
+  const dark = mixHex(hex, "#000000", 0.25);
+  root.style.setProperty("--title", hex);
+  root.style.setProperty("--title-grad", `linear-gradient(135deg, ${light} 0%, ${hex} 50%, ${dark} 100%)`);
+  root.style.setProperty("--title-grad-flow", `linear-gradient(90deg, ${dark} 0%, ${hex} 35%, ${light} 50%, ${hex} 65%, ${dark} 100%)`);
+  root.style.setProperty("--title-glow", `0 0 12px ${rgba(hex, 0.55)}, 0 0 34px ${rgba(hex, 0.22)}`);
+  localStorage.setItem("accent-title", hex);
+  markSwatches("#titleSwatches", hex);
+  const cc = $("#titleCustom"); if (cc) cc.value = hex;
+}
+function buildSwatches(id, onPick) {
+  const wrap = $("#" + id);
+  if (!wrap) return;
+  ACCENT_PRESETS.forEach(c => {
+    wrap.appendChild(el("button", {
+      class: "swatch", type: "button", "aria-label": t("swatchAria") + c,
+      "data-color": c, style: "background:" + c, onclick: () => onPick(c)
+    }));
+  });
+}
+function initPalette() {
+  buildSwatches("nameSwatches", applyNameColor);
+  buildSwatches("titleSwatches", applyTitleColor);
+
+  const savedName = localStorage.getItem("accent-name");
+  if (savedName) applyNameColor(savedName);
+  const savedTitle = localStorage.getItem("accent-title");
+  if (savedTitle) applyTitleColor(savedTitle);
+
+  $("#nameCustom").addEventListener("input", e => applyNameColor(e.target.value));
+  $("#titleCustom").addEventListener("input", e => applyTitleColor(e.target.value));
+
+  const btn = $("#paletteBtn"), panel = $("#palettePanel");
+  const backdrop = $("#paletteBackdrop"), closeBtn = $("#paletteClose");
+  // 打开/关闭调色盘，并同步遮罩、背景滚动锁定与 aria 状态
+  function setPalette(open) {
+    panel.classList.toggle("open", open);
+    if (backdrop) backdrop.classList.toggle("show", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setPalette(!panel.classList.contains("open"));
+  });
+  if (closeBtn) closeBtn.addEventListener("click", () => setPalette(false));
+  if (backdrop) backdrop.addEventListener("click", () => setPalette(false));
+  document.addEventListener("click", (e) => {
+    if (panel.classList.contains("open") && !panel.contains(e.target) && e.target !== btn) {
+      setPalette(false);
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && panel.classList.contains("open")) setPalette(false);
+  });
+}
+
+/* ============ 邮箱复制（防爬虫拼接） ============ */
+const fullEmail = R().contact.emailLocal + "@" + R().contact.emailDomain;
+function showToast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+async function copyEmail() {
+  try { await navigator.clipboard.writeText(fullEmail); showToast(t("toastCopied") + fullEmail); }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = fullEmail; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); document.body.removeChild(ta);
+    showToast(t("toastCopied") + fullEmail);
+  }
+}
+$("#copyEmail").addEventListener("click", copyEmail);
+
+/* ============ 打印 ============ */
+$("#printBtn").addEventListener("click", () => window.print());
+$("#printCta").addEventListener("click", () => window.print());
+
+/* ============ 图片灯箱 ============ */
+const lightbox = $("#lightbox");
+const lightboxImg = $("#lightboxImg");
+$("#wechatQr").addEventListener("click", () => openLightbox(R().contact.wechatQr, t("wechatQrAlt")));
+function openLightbox(src, alt) {
+  lightboxImg.src = src;
+  lightboxImg.alt = alt;
+  lightbox.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+function closeLightbox() {
+  lightbox.classList.remove("show");
+  document.body.style.overflow = "";
+  setTimeout(() => { lightboxImg.src = ""; }, 200);
+}
+$("#lightboxClose").addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+/* ============ 返回顶部 ============ */
+const toTop = $("#toTop");
+window.addEventListener("scroll", () => toTop.classList.toggle("show", window.scrollY > 500), { passive: true });
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+/* ============ 平滑锚点 + 出现动画 ============ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener("click", (e) => {
+    const target = document.querySelector(a.getAttribute("href"));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+});
+// 滚动进入动画：内容滑入/滑出视口时双向淡入淡出（向下滚、向上滚都会触发渐变）
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    // 依据是否与视口相交切换 visible 类：进入视口→淡入，离开视口→淡出；不再 unobserve，保证可反复触发
+    en.target.classList.toggle("visible", en.isIntersecting);
+  });
+}, { threshold: 0.12 });
+// 观察所有 .reveal 元素（不按“未显示”过滤，以便双向反复淡入淡出）
+function observeReveals() { document.querySelectorAll(".reveal").forEach(n => io.observe(n)); }
+
+
+/* ============ 个人名片卡（React Bits ProfileCard 移植） ============ */
+function initProfileCard() {
+  const wrap = $("#profileCard");
+  const shell = wrap && wrap.querySelector(".pc-card-shell");
+  const contact = $("#pcContact");
+  if (contact) contact.addEventListener("click", (e) => { e.stopPropagation(); copyEmail(); });
+  if (shell) shell.addEventListener("click", () => openLightbox("ai%20logo.jpg", t("avatarAlt")));
+  if (!wrap || !shell) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+
+  const clamp = (v, a = 0, b = 100) => Math.min(Math.max(v, a), b);
+  let currentX = 0, currentY = 0, targetX = 0, targetY = 0;
+  let raf = null, running = false, lastTs = 0, initialUntil = 0;
+  const TAU = 0.14, INITIAL_TAU = 0.6;
+
+  function setVars(x, y) {
+    const w = shell.clientWidth || 1, h = shell.clientHeight || 1;
+    const px = clamp((100 / w) * x), py = clamp((100 / h) * y);
+    const cx = px - 50, cy = py - 50;
+    const s = wrap.style;
+    s.setProperty("--pointer-x", px.toFixed(2) + "%");
+    s.setProperty("--pointer-y", py.toFixed(2) + "%");
+    s.setProperty("--pointer-from-top", (py / 100).toFixed(3));
+    s.setProperty("--pointer-from-left", (px / 100).toFixed(3));
+    s.setProperty("--rotate-x", (-(cx / 5)).toFixed(2) + "deg");
+    s.setProperty("--rotate-y", (cy / 4).toFixed(2) + "deg");
+  }
+
+  function step(ts) {
+    if (!running) return;
+    if (!lastTs) lastTs = ts;
+    const dt = (ts - lastTs) / 1000; lastTs = ts;
+    const tau = ts < initialUntil ? INITIAL_TAU : TAU;
+    const k = 1 - Math.exp(-dt / tau);
+    currentX += (targetX - currentX) * k;
+    currentY += (targetY - currentY) * k;
+    setVars(currentX, currentY);
+    if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+      raf = requestAnimationFrame(step);
+    } else { running = false; lastTs = 0; raf = null; }
+  }
+
+  function start() { if (running) return; running = true; lastTs = 0; raf = requestAnimationFrame(step); }
+  function toCenter() { targetX = shell.clientWidth / 2; targetY = shell.clientHeight / 2; start(); }
+
+  function onEnter(e) {
+    shell.classList.add("active", "entering");
+    clearTimeout(onEnter._t);
+    onEnter._t = setTimeout(() => shell.classList.remove("entering"), 180);
+    const r = shell.getBoundingClientRect();
+    targetX = e.clientX - r.left; targetY = e.clientY - r.top;
+    start();
+  }
+  function onMove(e) {
+    const r = shell.getBoundingClientRect();
+    targetX = e.clientX - r.left; targetY = e.clientY - r.top;
+    start();
+  }
+  function onLeave() {
+    toCenter();
+    const check = () => {
+      if (Math.hypot(targetX - currentX, targetY - currentY) < 0.6) shell.classList.remove("active");
+      else requestAnimationFrame(check);
+    };
+    requestAnimationFrame(check);
+  }
+
+  shell.addEventListener("pointerenter", onEnter);
+  shell.addEventListener("pointermove", onMove);
+  shell.addEventListener("pointerleave", onLeave);
+
+  const ix = shell.clientWidth - 70, iy = 60;
+  currentX = ix; currentY = iy; setVars(ix, iy);
+  toCenter(); initialUntil = performance.now() + 1200; start();
+}
+
+/* ============ 语言切换 ============ */
+function applyI18n() {
+  document.querySelectorAll("[data-i18n]").forEach(n => { n.textContent = t(n.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-html]").forEach(n => { n.innerHTML = t(n.getAttribute("data-i18n-html")); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(n => { n.setAttribute("aria-label", t(n.getAttribute("data-i18n-aria"))); });
+  document.querySelectorAll("[data-i18n-title]").forEach(n => { n.setAttribute("title", t(n.getAttribute("data-i18n-title"))); });
+  document.querySelectorAll("[data-i18n-alt]").forEach(n => { n.setAttribute("alt", t(n.getAttribute("data-i18n-alt"))); });
+}
+
+
+
+function applyLanguage() {
+  document.documentElement.lang = LANG === "en" ? "en" : "zh-CN";
+  document.title = t("docTitle");
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute("content", t("docDesc"));
+  applyI18n();
+  render();
+  renderTraits();
+  typeWriter($("#typed"), R().title);
+  observeReveals();
+  initCountUp();
+  setupTabs();
+  const lb = $("#langBtn");
+  if (lb) lb.textContent = LANG === "zh" ? "EN" : "中文";
+  updateIpCaption();
+}
+
+$("#langBtn").addEventListener("click", () => {
+  LANG = LANG === "zh" ? "en" : "zh";
+  localStorage.setItem(LANG_KEY, LANG);
+  applyLanguage();
+});
+
+/* ============ 3D IP 形象区（TOONHUB 式轮播） ============ */
+const IP_FIGURES = [
+  { src: "3d ip_1.webp", zh: "炫酷滑板男孩", en: "Cool Skateboarder", roleZh: "街头 · 速度 · 自由", roleEn: "Street · Speed · Freedom" },
+  { src: "3d ip_2.webp", zh: "国风赛博音乐人", en: "Cyber-Chinoiserie Musician", roleZh: "国潮 · 电音 · 律动", roleEn: "Guochao · Synth · Rhythm" },
+  { src: "3d ip_3.webp", zh: "新派书法宗师", en: "Neo-Calligraphy Master", roleZh: "笔墨 · 气韵 · 传承", roleEn: "Ink · Aura · Legacy" }
+];
+let ipActive = 0;
+let ipLock = false;
+let ipTimer = null;
+const IP_EASE = "cubic-bezier(0.4,0,0.2,1)";
+const IP_MS = 650;
+
+function ipRoleOf(i) {
+  if (i === ipActive) return "center";
+  return i === (ipActive + 1) % 3 ? "right" : "left";
+}
+function ipCardStyle(role, a) {
+  const rel = role === "center" ? 0 : (role === "right" ? 120 : -120);
+  const rad = rel * Math.PI / 180;
+  const x = Math.sin(rad);
+  const depth = (Math.cos(rad) + 1) / 2;
+  const scale = 0.62 + 0.38 * depth;
+  return {
+    transform: "translate(-50%,-50%) translateX(" + (x * a).toFixed(1) + "px) translateY(" + ((1 - depth) * 24).toFixed(1) + "px) scale(" + scale.toFixed(3) + ") rotateY(" + (-x * 26).toFixed(1) + "deg)",
+    opacity: (0.5 + 0.5 * depth).toFixed(3),
+    zIndex: depth > 0.6 ? 3 : 2
+  };
+}
+function ipApplyStyle(card, role, a, animate) {
+  const s = ipCardStyle(role, a);
+  card.style.transform = s.transform;
+  card.style.opacity = s.opacity;
+  card.style.zIndex = String(s.zIndex);
+  card.style.transition = animate ? "transform " + IP_MS + "ms " + IP_EASE + ", opacity " + IP_MS + "ms " + IP_EASE : "none";
+  card.classList.toggle("is-center", role === "center");
+}
+function updateIpCaption() {
+  const name = $("#ipName"), role = $("#ipRole");
+  if (!name) return;
+  const f = IP_FIGURES[ipActive];
+  name.textContent = LANG === "en" ? f.en : f.zh;
+  role.textContent = LANG === "en" ? f.roleEn : f.roleZh;
+}
+function ipLayout(animate) {
+  const deck = $("#ipDeck");
+  if (!deck) return;
+  const a = deck.clientWidth * 0.33;
+  Array.from(deck.querySelectorAll(".ip-card")).forEach((card, i) => {
+    ipApplyStyle(card, ipRoleOf(i), a, animate !== false);
+  });
+  document.querySelectorAll(".ip-bg-layer").forEach((l, i) => l.classList.toggle("on", i === ipActive));
+  document.querySelectorAll(".ip-dot").forEach((d, i) => d.classList.toggle("active", i === ipActive));
+  updateIpCaption();
+}
+function ipRestartTimer() {
+  clearTimeout(ipTimer);
+  ipTimer = setTimeout(() => ipGo(1), 3800);
+}
+function ipGo(step) {
+  if (ipLock) return;
+  ipLock = true;
+  ipActive = (ipActive + step + 3) % 3;
+  ipLayout(true);
+  setTimeout(() => { ipLock = false; }, IP_MS);
+  ipRestartTimer();
+}
+function initIpStage() {
+  const deck = $("#ipDeck");
+  if (!deck) return;
+  IP_FIGURES.forEach((f, i) => {
+    const card = el("div", { class: "ip-card", "data-index": i, role: "button", tabindex: "0", "aria-label": LANG === "en" ? f.en : f.zh });
+    card.appendChild(el("img", { src: f.src, alt: LANG === "en" ? f.en : f.zh, draggable: "false", decoding: "async" }));
+    card.addEventListener("click", () => { if (i !== ipActive) ipGo(i > ipActive ? 1 : -1); });
+    card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); } });
+    deck.appendChild(card);
+    ipApplyStyle(card, ipRoleOf(i), deck.clientWidth * 0.33, false);
+  });
+  const dots = $("#ipDots");
+  if (dots) {
+    IP_FIGURES.forEach((f, i) => {
+      const d = el("button", { class: "ip-dot" + (i === 0 ? " active" : ""), type: "button", "aria-label": LANG === "en" ? f.en : f.zh });
+      d.addEventListener("click", () => { if (i !== ipActive) ipGo(i > ipActive ? 1 : -1); });
+      dots.appendChild(d);
+    });
+  }
+  const prev = $("#ipPrev"), next = $("#ipNext");
+  if (prev) prev.addEventListener("click", () => ipGo(-1));
+  if (next) next.addEventListener("click", () => ipGo(1));
+  window.addEventListener("resize", () => ipLayout(true));
+  requestAnimationFrame(() => { ipLayout(true); ipRestartTimer(); });
+}
+
+function initNavToggle() {
+  const toggle = $("#navToggle"), topbar = $(".topbar");
+  if (!toggle || !topbar) return;
+  toggle.addEventListener("click", () => {
+    const open = topbar.classList.toggle("nav-open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.querySelectorAll(".nav-links a").forEach(a => a.addEventListener("click", () => {
+    topbar.classList.remove("nav-open");
+    toggle.setAttribute("aria-expanded", "false");
+  }));
+  document.addEventListener("click", (e) => {
+    if (topbar.classList.contains("nav-open") && !topbar.contains(e.target)) {
+      topbar.classList.remove("nav-open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && topbar.classList.contains("nav-open")) {
+      topbar.classList.remove("nav-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.focus();
+    }
+  });
+}
+
+/* ============ 滚动视差 ============ */
+function initParallax() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const root = document.documentElement;
+  let ticking = false;
+  function update() {
+    ticking = false;
+    root.style.setProperty("--scroll", Math.round(window.scrollY));
+  }
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+}
+
+/* ============ 鼠标视差（首屏动态可移动背景） ============ */
+function initPointerParallax() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia("(hover: none)").matches) return; // 触屏设备禁用，避免滚动冲突
+  const root = document.documentElement;
+  let targetX = 0, targetY = 0, curX = 0, curY = 0, raf = null;
+  function step() {
+    raf = null;
+    curX += (targetX - curX) * 0.08;
+    curY += (targetY - curY) * 0.08;
+    root.style.setProperty("--parX", curX.toFixed(4));
+    root.style.setProperty("--parY", curY.toFixed(4));
+    if (Math.abs(targetX - curX) > 0.001 || Math.abs(targetY - curY) > 0.001) {
+      raf = requestAnimationFrame(step);
+    }
+  }
+  window.addEventListener("pointermove", (e) => {
+    targetX = (e.clientX / window.innerWidth) * 2 - 1;
+    targetY = (e.clientY / window.innerHeight) * 2 - 1;
+    if (!raf) raf = requestAnimationFrame(step);
+  }, { passive: true });
+  window.addEventListener("pointerleave", () => {
+    targetX = 0; targetY = 0;
+    if (!raf) raf = requestAnimationFrame(step);
+  });
+}
+/* ============ 启动 ============ */
+document.getElementById("year").textContent = new Date().getFullYear();
+initEnterGate();
+initPalette();
+initProfileCard();
+applyLanguage();
+initIpStage();
+initNavToggle();
+initGalaxy();
+initParallax();
+initPointerParallax();
+</script>
+<script src="assets/splash-cursor.js"></script>
+</body>
+</html>
